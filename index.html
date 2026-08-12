@@ -1,0 +1,2242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Deputy Nathan · Ticket & Appointment Hub</title>
+
+  <!-- PWA Meta -->
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#0a0e1a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%236366f1'/%3E%3Ctext x='50' y='68' font-size='44' font-family='Arial' fill='white' text-anchor='middle' font-weight='bold'%3EDN%3C/text%3E%3C/svg%3E" />
+
+  <!-- Google Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+
+  <!-- Tesseract.js for OCR -->
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js">
+  </script>
+
+  <!-- PDF.js for PDF text extraction -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js">
+  </script>
+
+  <style>
+    /* ================================================================
+       RESET & VARIABLES – Cyberpunk / Premium Dark Theme
+       ================================================================ */
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    :root {
+      --bg-primary: #0a0e1a;
+      --bg-secondary: #111827;
+      --bg-card: #1a2236;
+      --bg-card-hover: #24304a;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --accent: #6366f1;
+      --accent-glow: rgba(99, 102, 241, 0.3);
+      --gold: #fbbf24;
+      --gold-glow: rgba(251, 191, 36, 0.25);
+      --success: #34d399;
+      --danger: #f87171;
+      --warning: #fbbf24;
+      --border: rgba(255, 255, 255, 0.06);
+      --shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    html,
+    body {
+      height: 100%;
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    #app {
+      display: flex;
+      height: 100vh;
+      width: 100%;
+      overflow: hidden;
+      background: var(--bg-primary);
+    }
+
+    /* ================================================================
+       SIDEBAR
+       ================================================================ */
+    .sidebar {
+      width: 260px;
+      background: var(--bg-secondary);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      padding: 24px 16px 20px;
+      transition: transform var(--transition);
+      z-index: 30;
+      overflow-y: auto;
+    }
+    .sidebar-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 32px;
+      padding: 0 8px;
+    }
+    .sidebar-brand .logo {
+      width: 44px;
+      height: 44px;
+      background: linear-gradient(135deg, var(--accent), #818cf8);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 800;
+      color: #fff;
+      flex-shrink: 0;
+      box-shadow: 0 0 30px var(--accent-glow);
+    }
+    .sidebar-brand .brand-text h1 {
+      font-size: 18px;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: -0.3px;
+      line-height: 1.2;
+    }
+    .sidebar-brand .brand-text span {
+      font-size: 10px;
+      color: var(--text-secondary);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+    .sidebar-nav {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .sidebar-nav .nav-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--text-secondary);
+      opacity: 0.4;
+      padding: 16px 12px 6px;
+      font-weight: 600;
+    }
+    .sidebar-nav a {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 13px;
+      transition: all var(--transition);
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      width: 100%;
+      text-align: left;
+      position: relative;
+    }
+    .sidebar-nav a i {
+      width: 18px;
+      font-size: 15px;
+      text-align: center;
+    }
+    .sidebar-nav a:hover {
+      background: rgba(255, 255, 255, 0.04);
+      color: #fff;
+    }
+    .sidebar-nav a.active {
+      background: rgba(99, 102, 241, 0.12);
+      color: #fff;
+      box-shadow: inset 3px 0 0 var(--accent);
+    }
+    .sidebar-nav a .badge-count {
+      margin-left: auto;
+      background: var(--accent);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 8px;
+      border-radius: 40px;
+      min-width: 20px;
+      text-align: center;
+    }
+    .sidebar-status-footer {
+      margin-top: 16px;
+      padding: 14px 16px;
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .sidebar-status-footer .status-dot-big {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--success);
+      flex-shrink: 0;
+      transition: all 0.3s;
+      box-shadow: 0 0 12px rgba(52, 211, 153, 0.3);
+    }
+    .sidebar-status-footer .status-dot-big.busy {
+      background: var(--danger);
+      box-shadow: 0 0 12px rgba(248, 113, 113, 0.3);
+    }
+    .sidebar-status-footer .status-dot-big.away {
+      background: var(--warning);
+      box-shadow: 0 0 12px rgba(251, 191, 36, 0.3);
+    }
+    .sidebar-status-footer .status-text {
+      font-size: 13px;
+      font-weight: 600;
+      color: #fff;
+    }
+    .sidebar-status-footer .status-sub {
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+
+    /* ================================================================
+       MAIN CONTENT
+       ================================================================ */
+    .main-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      height: 100vh;
+      overflow: hidden;
+      background: var(--bg-primary);
+    }
+    .view {
+      display: none;
+      flex-direction: column;
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+    }
+    .view.active {
+      display: flex;
+    }
+
+    /* ================================================================
+       CHAT VIEW
+       ================================================================ */
+    .chat-header {
+      padding: 16px 28px;
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+    .chat-header .chat-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .chat-header .chat-title h2 {
+      font-size: 17px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .chat-header .chat-title .badge {
+      background: var(--accent);
+      padding: 2px 12px;
+      border-radius: 40px;
+      font-size: 9px;
+      font-weight: 700;
+      color: #fff;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .status-banner {
+      padding: 8px 28px;
+      font-size: 12px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(251, 191, 36, 0.08);
+      border-bottom: 1px solid rgba(251, 191, 36, 0.1);
+      color: var(--warning);
+      flex-shrink: 0;
+      transition: all 0.3s;
+    }
+    .status-banner.hidden {
+      display: none;
+    }
+    .chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px 28px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: var(--bg-primary);
+    }
+    .message {
+      max-width: 76%;
+      padding: 14px 20px;
+      border-radius: 18px;
+      font-size: 14px;
+      line-height: 1.7;
+      animation: slideUp 0.3s ease;
+      position: relative;
+      word-break: break-word;
+    }
+    .message.user {
+      align-self: flex-end;
+      background: var(--accent);
+      color: #fff;
+      border-bottom-right-radius: 4px;
+    }
+    .message.bot {
+      align-self: flex-start;
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+      border-bottom-left-radius: 4px;
+    }
+    .message .msg-time {
+      font-size: 10px;
+      opacity: 0.4;
+      margin-top: 6px;
+      display: block;
+      text-align: right;
+    }
+    .message.bot .msg-time {
+      color: var(--text-secondary);
+    }
+    .message.user .msg-time {
+      color: rgba(255, 255, 255, 0.5);
+    }
+    .message .file-tag {
+      display: inline-block;
+      background: rgba(99, 102, 241, 0.15);
+      padding: 2px 12px;
+      border-radius: 40px;
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .message .ticket-created {
+      display: inline-block;
+      background: rgba(251, 191, 36, 0.12);
+      padding: 4px 14px;
+      border-radius: 40px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--warning);
+      margin-top: 8px;
+      border: 1px solid rgba(251, 191, 36, 0.15);
+    }
+    .message .ticket-created i {
+      margin-right: 6px;
+    }
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .typing-indicator {
+      align-self: flex-start;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 40px;
+      padding: 10px 20px;
+      display: none;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+    .typing-indicator .dots span {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      background: var(--accent);
+      border-radius: 50%;
+      margin: 0 2px;
+      animation: pulseDot 1.4s infinite;
+    }
+    .typing-indicator .dots span:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+    .typing-indicator .dots span:nth-child(3) {
+      animation-delay: 0.4s;
+    }
+    @keyframes pulseDot {
+      0%,
+      60%,
+      100% {
+        transform: scale(0.6);
+        opacity: 0.3;
+      }
+      30% {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+    .chat-input-area {
+      padding: 14px 28px 20px;
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border);
+      flex-shrink: 0;
+      display: flex;
+      gap: 12px;
+      align-items: flex-end;
+    }
+    .input-wrapper {
+      flex: 1;
+      background: var(--bg-primary);
+      border-radius: 40px;
+      padding: 4px 4px 4px 20px;
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      border: 1px solid var(--border);
+      transition: all var(--transition);
+    }
+    .input-wrapper:focus-within {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+    }
+    .input-wrapper textarea {
+      flex: 1;
+      border: none;
+      background: transparent;
+      resize: none;
+      padding: 10px 0;
+      font-size: 14px;
+      outline: none;
+      max-height: 100px;
+      min-height: 22px;
+      line-height: 1.5;
+      color: var(--text-primary);
+      font-family: 'Inter', sans-serif;
+    }
+    .input-wrapper textarea::placeholder {
+      color: var(--text-secondary);
+      opacity: 0.5;
+    }
+    .input-actions {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+    .input-actions button {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 16px;
+      cursor: pointer;
+      transition: all var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .input-actions button:hover {
+      background: rgba(255, 255, 255, 0.05);
+      color: #fff;
+    }
+    .input-actions .send-btn {
+      background: var(--accent);
+      color: #fff;
+      font-size: 15px;
+      box-shadow: 0 0 20px var(--accent-glow);
+    }
+    .input-actions .send-btn:hover {
+      background: #818cf8;
+      transform: scale(1.05);
+    }
+    .input-actions .send-btn:disabled {
+      opacity: 0.4;
+      pointer-events: none;
+    }
+    .file-preview-badge {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.06);
+      padding: 4px 12px 4px 8px;
+      border-radius: 40px;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+    }
+    .file-preview-badge .file-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 4px;
+      background: rgba(99, 102, 241, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      color: var(--accent);
+    }
+    .file-preview-badge .remove-file {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--danger);
+      font-size: 13px;
+      padding: 0 2px;
+    }
+    #file-input {
+      display: none;
+    }
+
+    /* Escalation button */
+    .escalate-btn-wrap {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    .escalate-btn {
+      padding: 8px 16px;
+      border-radius: 40px;
+      border: 1px solid rgba(251, 191, 36, 0.2);
+      background: rgba(251, 191, 36, 0.06);
+      color: var(--warning);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition);
+      font-family: 'Inter', sans-serif;
+      white-space: nowrap;
+    }
+    .escalate-btn:hover {
+      background: rgba(251, 191, 36, 0.12);
+      border-color: rgba(251, 191, 36, 0.3);
+    }
+    .escalate-btn i {
+      margin-right: 4px;
+    }
+
+    /* ================================================================
+       TICKETS VIEW
+       ================================================================ */
+    .tickets-view {
+      padding: 24px 28px 28px;
+      overflow-y: auto;
+      flex: 1;
+    }
+    .tickets-view .page-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .tickets-view .page-header h2 {
+      font-size: 22px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .tickets-view .page-header h2 i {
+      color: var(--accent);
+      margin-right: 12px;
+    }
+    .tickets-view .page-header .sub {
+      color: var(--text-secondary);
+      font-size: 13px;
+    }
+    .ticket-stats {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+    .ticket-stat {
+      background: var(--bg-card);
+      padding: 12px 20px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      min-width: 100px;
+    }
+    .ticket-stat .num {
+      font-size: 24px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .ticket-stat .label {
+      font-size: 11px;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .ticket-stat .num.open {
+      color: var(--warning);
+    }
+    .ticket-stat .num.in-progress {
+      color: var(--accent);
+    }
+    .ticket-stat .num.resolved {
+      color: var(--success);
+    }
+
+    .ticket-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .ticket-item {
+      background: var(--bg-card);
+      border-radius: var(--radius-sm);
+      padding: 16px 20px;
+      border: 1px solid var(--border);
+      transition: all var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      cursor: pointer;
+    }
+    .ticket-item:hover {
+      border-color: rgba(99, 102, 241, 0.2);
+      background: var(--bg-card-hover);
+    }
+    .ticket-item .ticket-info {
+      flex: 1;
+      min-width: 180px;
+    }
+    .ticket-item .ticket-info .title {
+      font-weight: 600;
+      color: #fff;
+      font-size: 14px;
+    }
+    .ticket-item .ticket-info .desc {
+      color: var(--text-secondary);
+      font-size: 13px;
+      margin-top: 2px;
+    }
+    .ticket-item .ticket-info .meta {
+      font-size: 11px;
+      color: var(--text-secondary);
+      opacity: 0.6;
+      margin-top: 4px;
+    }
+    .ticket-item .ticket-status {
+      padding: 4px 14px;
+      border-radius: 40px;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+    .ticket-item .ticket-status.open {
+      background: rgba(251, 191, 36, 0.12);
+      color: var(--warning);
+    }
+    .ticket-item .ticket-status.in-progress {
+      background: rgba(99, 102, 241, 0.12);
+      color: var(--accent);
+    }
+    .ticket-item .ticket-status.resolved {
+      background: rgba(52, 211, 153, 0.12);
+      color: var(--success);
+    }
+    .ticket-item .ticket-status.escalated {
+      background: rgba(248, 113, 113, 0.12);
+      color: var(--danger);
+    }
+    .ticket-empty {
+      color: var(--text-secondary);
+      text-align: center;
+      padding: 60px 20px;
+      font-style: italic;
+    }
+
+    /* ================================================================
+       APPOINTMENTS VIEW
+       ================================================================ */
+    .appointments-view {
+      padding: 24px 28px 28px;
+      overflow-y: auto;
+      flex: 1;
+    }
+    .appointments-view .page-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .appointments-view .page-header h2 {
+      font-size: 22px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .appointments-view .page-header h2 i {
+      color: var(--gold);
+      margin-right: 12px;
+    }
+    .appointments-view .page-header .sub {
+      color: var(--text-secondary);
+      font-size: 13px;
+    }
+    .appointment-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .appointment-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-sm);
+      padding: 18px 20px;
+      border: 1px solid var(--border);
+      transition: all var(--transition);
+    }
+    .appointment-card:hover {
+      border-color: rgba(251, 191, 36, 0.2);
+      background: var(--bg-card-hover);
+    }
+    .appointment-card .slot {
+      font-weight: 700;
+      color: #fff;
+      font-size: 16px;
+    }
+    .appointment-card .date {
+      color: var(--text-secondary);
+      font-size: 13px;
+    }
+    .appointment-card .topic {
+      color: var(--text-secondary);
+      font-size: 13px;
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px solid var(--border);
+    }
+    .appointment-card .status-pill {
+      display: inline-block;
+      padding: 2px 12px;
+      border-radius: 40px;
+      font-size: 10px;
+      font-weight: 600;
+      margin-top: 8px;
+    }
+    .appointment-card .status-pill.booked {
+      background: rgba(251, 191, 36, 0.12);
+      color: var(--warning);
+    }
+    .appointment-card .status-pill.completed {
+      background: rgba(52, 211, 153, 0.12);
+      color: var(--success);
+    }
+    .appointment-card .status-pill.cancelled {
+      background: rgba(248, 113, 113, 0.12);
+      color: var(--danger);
+    }
+    .appointment-empty {
+      color: var(--text-secondary);
+      text-align: center;
+      padding: 60px 20px;
+      font-style: italic;
+    }
+    .book-slot-btn {
+      background: var(--bg-card);
+      border: 1px dashed rgba(251, 191, 36, 0.2);
+      border-radius: var(--radius-sm);
+      padding: 24px;
+      text-align: center;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all var(--transition);
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .book-slot-btn:hover {
+      border-color: var(--gold);
+      background: rgba(251, 191, 36, 0.04);
+      color: #fff;
+    }
+    .book-slot-btn i {
+      font-size: 24px;
+      color: var(--gold);
+    }
+
+    /* Booking Modal */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(8px);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-overlay.open {
+      display: flex;
+    }
+    .modal {
+      background: var(--bg-secondary);
+      border-radius: var(--radius);
+      padding: 32px;
+      max-width: 480px;
+      width: 100%;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal h3 {
+      font-size: 20px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+    .modal .modal-sub {
+      color: var(--text-secondary);
+      font-size: 13px;
+      margin-bottom: 20px;
+    }
+    .modal .form-group {
+      margin-bottom: 16px;
+    }
+    .modal .form-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .modal .form-group input,
+    .modal .form-group select,
+    .modal .form-group textarea {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      font-size: 14px;
+      font-family: 'Inter', sans-serif;
+      transition: all var(--transition);
+    }
+    .modal .form-group input:focus,
+    .modal .form-group select:focus,
+    .modal .form-group textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+    }
+    .modal .form-group textarea {
+      resize: vertical;
+      min-height: 60px;
+    }
+    .modal .form-group select option {
+      background: var(--bg-secondary);
+    }
+    .modal .modal-actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 20px;
+    }
+    .modal .modal-actions button {
+      padding: 10px 24px;
+      border-radius: 40px;
+      border: none;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all var(--transition);
+      font-family: 'Inter', sans-serif;
+    }
+    .modal .modal-actions .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      flex: 1;
+    }
+    .modal .modal-actions .btn-primary:hover {
+      background: #818cf8;
+      box-shadow: 0 0 30px var(--accent-glow);
+    }
+    .modal .modal-actions .btn-secondary {
+      background: transparent;
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+    }
+    .modal .modal-actions .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.04);
+      color: #fff;
+    }
+
+    /* ================================================================
+       ADMIN DASHBOARD (embedded in sidebar)
+       ================================================================ */
+    .admin-panel {
+      display: none;
+      padding: 16px 20px 20px;
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border);
+      flex-shrink: 0;
+      max-height: 40vh;
+      overflow-y: auto;
+    }
+    .admin-panel.open {
+      display: block;
+    }
+    .admin-panel .admin-section {
+      margin-bottom: 16px;
+    }
+    .admin-panel .admin-section h4 {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+    }
+    .admin-panel .admin-section textarea {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      font-size: 13px;
+      font-family: 'Inter', sans-serif;
+      resize: vertical;
+      min-height: 80px;
+    }
+    .admin-panel .admin-section textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+    .admin-panel .admin-section .btn-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+    .admin-panel .admin-section .btn-row button {
+      padding: 6px 16px;
+      border-radius: 40px;
+      border: none;
+      font-weight: 600;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all var(--transition);
+      font-family: 'Inter', sans-serif;
+      background: var(--accent);
+      color: #fff;
+    }
+    .admin-panel .admin-section .btn-row button:hover {
+      background: #818cf8;
+      box-shadow: 0 0 20px var(--accent-glow);
+    }
+    .admin-panel .admin-section .btn-row button.danger {
+      background: rgba(248, 113, 113, 0.15);
+      color: var(--danger);
+    }
+    .admin-panel .admin-section .btn-row button.danger:hover {
+      background: rgba(248, 113, 113, 0.25);
+    }
+    .admin-panel .admin-section .kb-stats {
+      font-size: 11px;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    /* ================================================================
+       TOAST
+       ================================================================ */
+    #toast-container {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 999;
+      max-width: 380px;
+    }
+    .toast {
+      padding: 14px 20px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow);
+      font-size: 13px;
+      font-weight: 500;
+      animation: slideInRight 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-left: 3px solid var(--accent);
+    }
+    .toast.error {
+      border-left-color: var(--danger);
+    }
+    .toast.success {
+      border-left-color: var(--success);
+    }
+    .toast.warning {
+      border-left-color: var(--warning);
+    }
+    @keyframes slideInRight {
+      from {
+        transform: translateX(40px);
+        opacity: 0;
+      }
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+
+    /* ================================================================
+       SCROLLBAR & RESPONSIVE
+       ================================================================ */
+    ::-webkit-scrollbar {
+      width: 4px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(99, 102, 241, 0.3);
+      border-radius: 20px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(99, 102, 241, 0.5);
+    }
+
+    @media (max-width: 768px) {
+      .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        transform: translateX(-100%);
+        width: 280px;
+        border-radius: 0;
+        box-shadow: var(--shadow);
+        z-index: 40;
+      }
+      .sidebar.open {
+        transform: translateX(0);
+      }
+      .sidebar-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 35;
+        backdrop-filter: blur(4px);
+      }
+      .sidebar-overlay.open {
+        display: block;
+      }
+      .chat-header {
+        padding: 12px 16px;
+      }
+      .chat-messages {
+        padding: 12px 16px 8px;
+      }
+      .chat-input-area {
+        padding: 10px 16px 14px;
+        flex-wrap: wrap;
+      }
+      .input-wrapper {
+        padding-left: 14px;
+      }
+      .input-actions button {
+        width: 34px;
+        height: 34px;
+        font-size: 14px;
+      }
+      .tickets-view,
+      .appointments-view {
+        padding: 16px;
+      }
+      .appointment-grid {
+        grid-template-columns: 1fr;
+      }
+      .escalate-btn-wrap {
+        width: 100%;
+        justify-content: flex-end;
+      }
+      .escalate-btn {
+        font-size: 11px;
+        padding: 6px 14px;
+      }
+      .hamburger {
+        display: block !important;
+      }
+      .modal {
+        padding: 24px;
+        margin: 12px;
+      }
+    }
+    @media (max-width: 480px) {
+      .ticket-stats {
+        gap: 8px;
+      }
+      .ticket-stat {
+        padding: 8px 14px;
+        min-width: 70px;
+      }
+      .ticket-stat .num {
+        font-size: 18px;
+      }
+      .ticket-item {
+        padding: 12px 14px;
+      }
+      .chat-header .chat-title h2 {
+        font-size: 15px;
+      }
+      .status-banner {
+        padding: 6px 16px;
+        font-size: 11px;
+      }
+    }
+    .hamburger {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 22px;
+      color: var(--text-primary);
+      cursor: pointer;
+      padding: 4px 6px;
+    }
+
+    /* Admin toggle in sidebar */
+    .admin-toggle-btn {
+      margin-top: 8px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all var(--transition);
+      font-family: 'Inter', sans-serif;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      justify-content: center;
+    }
+    .admin-toggle-btn:hover {
+      background: rgba(255, 255, 255, 0.04);
+      color: #fff;
+    }
+    .admin-toggle-btn.active {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .admin-toggle-btn i {
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="app">
+
+    <!-- Sidebar Overlay (Mobile) -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- ==================== SIDEBAR ==================== -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="logo">DN</div>
+        <div class="brand-text">
+          <h1>Deputy Nathan</h1>
+          <span>Ticket &amp; Appointment Hub</span>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-label">Workspace</div>
+        <a class="active" data-view="chat" id="navChat">
+          <i class="fas fa-comment-dots"></i> Chat
+        </a>
+        <a data-view="tickets" id="navTickets">
+          <i class="fas fa-ticket-alt"></i> Tickets
+          <span class="badge-count" id="ticketBadge">0</span>
+        </a>
+        <a data-view="appointments" id="navAppointments">
+          <i class="fas fa-calendar-check"></i> Appointments
+          <span class="badge-count" id="apptBadge">0</span>
+        </a>
+        <div class="nav-label" style="margin-top:16px;">System</div>
+        <a id="navInstall" style="display:none;"><i class="fas fa-download"></i> Install PWA</a>
+      </nav>
+
+      <!-- Status Footer -->
+      <div class="sidebar-status-footer">
+        <div class="status-dot-big" id="sideStatusDot"></div>
+        <div>
+          <div class="status-text" id="sideStatusText">Online</div>
+          <div class="status-sub" id="sideStatusSub">Ready to assist</div>
+        </div>
+      </div>
+
+      <!-- Admin Toggle -->
+      <button class="admin-toggle-btn" id="adminToggleBtn">
+        <i class="fas fa-cog"></i> Admin Panel
+      </button>
+
+      <!-- Admin Panel (collapsible) -->
+      <div class="admin-panel" id="adminPanel">
+        <div class="admin-section">
+          <h4><i class="fas fa-database" style="margin-right:6px;"></i> Knowledge Base</h4>
+          <textarea id="kbTextarea" placeholder="Paste firm policies, legal notes, or custom instructions here..."></textarea>
+          <div class="btn-row">
+            <button id="saveKbBtn"><i class="fas fa-save"></i> Save</button>
+            <button class="danger" id="clearKbBtn"><i class="fas fa-trash"></i> Clear</button>
+            <span class="kb-stats" id="kbStatus">0 chars</span>
+          </div>
+        </div>
+        <div class="admin-section">
+          <h4><i class="fas fa-clock" style="margin-right:6px;"></i> Nathan's Availability</h4>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+            <button class="admin-btn" data-status="free" style="padding:6px 16px;border-radius:40px;border:1px solid var(--border);background:transparent;color:var(--text-secondary);cursor:pointer;font-size:12px;font-weight:500;font-family:'Inter',sans-serif;">🟢 Free</button>
+            <button class="admin-btn" data-status="busy" style="padding:6px 16px;border-radius:40px;border:1px solid var(--border);background:transparent;color:var(--text-secondary);cursor:pointer;font-size:12px;font-weight:500;font-family:'Inter',sans-serif;">🔴 Busy</button>
+            <button class="admin-btn" data-status="away" style="padding:6px 16px;border-radius:40px;border:1px solid var(--border);background:transparent;color:var(--text-secondary);cursor:pointer;font-size:12px;font-weight:500;font-family:'Inter',sans-serif;">🟡 Away</button>
+          </div>
+          <div style="font-size:11px;color:var(--text-secondary);">Current: <span id="adminStatusDisplay" style="color:var(--success);font-weight:600;">Online</span></div>
+        </div>
+        <div class="admin-section">
+          <h4><i class="fas fa-list-ul" style="margin-right:6px;"></i> Audit Log</h4>
+          <div style="max-height:120px;overflow-y:auto;font-size:12px;color:var(--text-secondary);background:var(--bg-primary);border-radius:var(--radius-sm);padding:8px 12px;border:1px solid var(--border);" id="auditLogContainer">
+            <div style="opacity:0.5;font-style:italic;">No interactions yet</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <div class="main-content">
+
+      <!-- ===== CHAT VIEW ===== -->
+      <div class="view active" id="chatView">
+        <div class="chat-header">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <button class="hamburger" id="hamburgerBtn"><i class="fas fa-bars"></i></button>
+            <div class="chat-title">
+              <h2>Ask Deputy Nathan</h2>
+              <span class="badge">AI</span>
+            </div>
+          </div>
+          <div style="font-size:12px;color:var(--text-secondary);display:flex;align-items:center;gap:8px;">
+            <i class="fas fa-circle" style="color:var(--success);font-size:8px;"></i>
+            <span id="chatStatusLabel">Online</span>
+          </div>
+        </div>
+
+        <div class="status-banner hidden" id="statusBanner">
+          <i class="fas fa-clock"></i>
+          <span id="bannerText">Nathan is busy — I'll handle your query.</span>
+        </div>
+
+        <div class="chat-messages" id="chatMessages">
+          <div class="message bot">
+            <i class="fas fa-bolt" style="margin-right:8px;color:var(--accent);"></i>
+            <strong>Deputy Nathan</strong> – your AI office heartbeat.<br />
+            Ask me anything, or create a <strong>ticket</strong> for Nathan to review later.
+            <span class="msg-time">Just now</span>
+          </div>
+        </div>
+
+        <div class="typing-indicator" id="typingIndicator">
+          <i class="fas fa-robot" style="color:var(--accent);"></i>
+          <span>Deputy is thinking</span>
+          <div class="dots"><span></span><span></span><span></span></div>
+        </div>
+
+        <div class="chat-input-area">
+          <div class="input-wrapper">
+            <textarea id="chatInput" rows="1" placeholder="Ask a question, or upload a document..."></textarea>
+            <div class="file-preview-badge" id="filePreviewBadge">
+              <span class="file-icon"><i class="fas fa-file"></i></span>
+              <span id="fileName">file.pdf</span>
+              <button class="remove-file" id="removeFileBtn"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="input-actions">
+              <button id="attachBtn" title="Attach image or PDF"><i class="fas fa-paperclip"></i></button>
+              <input type="file" id="file-input" accept="image/*,.pdf" />
+            </div>
+          </div>
+          <div class="escalate-btn-wrap">
+            <button class="escalate-btn" id="escalateBtn"><i class="fas fa-arrow-up"></i> Escalate</button>
+            <button class="send-btn" id="sendBtn"><i class="fas fa-arrow-up"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== TICKETS VIEW ===== -->
+      <div class="view" id="ticketsView">
+        <div class="tickets-view">
+          <div class="page-header">
+            <div>
+              <h2><i class="fas fa-ticket-alt"></i> Tickets</h2>
+              <div class="sub">Issues escalated to Nathan for review</div>
+            </div>
+            <button class="escalate-btn" id="newTicketBtn" style="border-color:var(--accent);color:var(--accent);background:rgba(99,102,241,0.06);">
+              <i class="fas fa-plus"></i> New Ticket
+            </button>
+          </div>
+
+          <div class="ticket-stats" id="ticketStats">
+            <div class="ticket-stat"><div class="num open" id="openCount">0</div><div class="label">Open</div></div>
+            <div class="ticket-stat"><div class="num in-progress" id="progressCount">0</div><div class="label">In Progress</div></div>
+            <div class="ticket-stat"><div class="num resolved" id="resolvedCount">0</div><div class="label">Resolved</div></div>
+          </div>
+
+          <div class="ticket-list" id="ticketList">
+            <div class="ticket-empty">No tickets yet. Escalate a question from chat, or create one.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== APPOINTMENTS VIEW ===== -->
+      <div class="view" id="appointmentsView">
+        <div class="appointments-view">
+          <div class="page-header">
+            <div>
+              <h2><i class="fas fa-calendar-check"></i> Appointments</h2>
+              <div class="sub">Book time with Nathan</div>
+            </div>
+            <button class="escalate-btn" id="bookApptBtn" style="border-color:var(--gold);color:var(--gold);background:rgba(251,191,36,0.06);">
+              <i class="fas fa-plus"></i> Book Slot
+            </button>
+          </div>
+
+          <div class="appointment-grid" id="appointmentGrid">
+            <div class="appointment-empty">No appointments booked yet.</div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /main-content -->
+  </div><!-- /app -->
+
+  <!-- ==================== MODAL ==================== -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" id="modalContent">
+      <!-- Dynamic content -->
+    </div>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div id="toast-container"></div>
+
+  <script>
+    // ================================================================
+    //  1. DEVTOOLS BLOCK
+    // ================================================================
+    (function blockDevTools() {
+      document.addEventListener('contextmenu', e => e.preventDefault());
+      document.addEventListener('keydown', e => {
+        const key = e.key;
+        const ctrl = e.ctrlKey || e.metaKey;
+        const shift = e.shiftKey;
+        if (key === 'F12' ||
+          (ctrl && shift && (key === 'I' || key === 'J' || key === 'C')) ||
+          (ctrl && key === 'U') ||
+          (ctrl && key === 'S') ||
+          (ctrl && shift && key === 'R')) {
+          e.preventDefault();
+          return false;
+        }
+      });
+      console.log = function() {};
+      console.warn = function() {};
+      console.error = function() {};
+    })();
+
+    // ================================================================
+    //  2. STATE
+    // ================================================================
+    const SERENA_WS_URL = 'wss://backend.buildpicoapps.com/api/chatbot/chat';
+    let chatId = crypto.randomUUID();
+    let status = 'free';
+    let auditLog = JSON.parse(localStorage.getItem('deputyNathan_audit') || '[]');
+    let kbContent = localStorage.getItem('deputyNathan_kb') || '';
+    let currentFile = null;
+    let isProcessing = false;
+    let websocket = null;
+
+    // Tickets: [{ id, title, description, status, created, escalatedFrom }]
+    let tickets = JSON.parse(localStorage.getItem('deputyNathan_tickets') || '[]');
+    let nextTicketId = parseInt(localStorage.getItem('deputyNathan_nextTicketId') || '1');
+
+    // Appointments: [{ id, date, time, topic, status, booker }]
+    let appointments = JSON.parse(localStorage.getItem('deputyNathan_appointments') || '[]');
+    let nextApptId = parseInt(localStorage.getItem('deputyNathan_nextApptId') || '1');
+
+    // DOM refs
+    const chatMessages = document.getElementById('chatMessages');
+    const chatInput = document.getElementById('chatInput');
+    const sendBtn = document.getElementById('sendBtn');
+    const attachBtn = document.getElementById('attachBtn');
+    const fileInput = document.getElementById('file-input');
+    const filePreviewBadge = document.getElementById('filePreviewBadge');
+    const fileName = document.getElementById('fileName');
+    const removeFileBtn = document.getElementById('removeFileBtn');
+    const typingIndicator = document.getElementById('typingIndicator');
+    const statusBanner = document.getElementById('statusBanner');
+    const bannerText = document.getElementById('bannerText');
+    const chatStatusLabel = document.getElementById('chatStatusLabel');
+    const sideStatusDot = document.getElementById('sideStatusDot');
+    const sideStatusText = document.getElementById('sideStatusText');
+    const sideStatusSub = document.getElementById('sideStatusSub');
+    const hamburgerBtn = document.getElementById('hamburgerBtn');
+    const sidebar = document.getElementById('sidebar');
+    const sidebarOverlay = document.getElementById('sidebarOverlay');
+    const escalateBtn = document.getElementById('escalateBtn');
+    const newTicketBtn = document.getElementById('newTicketBtn');
+    const bookApptBtn = document.getElementById('bookApptBtn');
+    const modalOverlay = document.getElementById('modalOverlay');
+    const modalContent = document.getElementById('modalContent');
+    const adminToggleBtn = document.getElementById('adminToggleBtn');
+    const adminPanel = document.getElementById('adminPanel');
+
+    const navChat = document.getElementById('navChat');
+    const navTickets = document.getElementById('navTickets');
+    const navAppointments = document.getElementById('navAppointments');
+    const chatView = document.getElementById('chatView');
+    const ticketsView = document.getElementById('ticketsView');
+    const appointmentsView = document.getElementById('appointmentsView');
+    const navInstall = document.getElementById('navInstall');
+
+    const kbTextarea = document.getElementById('kbTextarea');
+    const saveKbBtn = document.getElementById('saveKbBtn');
+    const clearKbBtn = document.getElementById('clearKbBtn');
+    const kbStatus = document.getElementById('kbStatus');
+    const auditLogContainer = document.getElementById('auditLogContainer');
+    const ticketList = document.getElementById('ticketList');
+    const ticketStats = document.getElementById('ticketStats');
+    const appointmentGrid = document.getElementById('appointmentGrid');
+    const adminStatusDisplay = document.getElementById('adminStatusDisplay');
+
+    // ================================================================
+    //  3. TOAST
+    // ================================================================
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = `toast ${type}`;
+      toast.innerHTML =
+        `<i class="fas ${type === 'error' ? 'fa-exclamation-circle' : type === 'success' ? 'fa-check-circle' : 'fa-info-circle'}"></i> ${message}`;
+      container.appendChild(toast);
+      setTimeout(() => { toast.style.opacity = '0';
+        toast.style.transform = 'translateX(40px)';
+        setTimeout(() => toast.remove(), 300); }, 3800);
+    }
+
+    // ================================================================
+    //  4. STATUS UI
+    // ================================================================
+    function updateStatusUI() {
+      const isBusy = status === 'busy';
+      const isAway = status === 'away';
+      let dotClass = '';
+      let label = 'Online';
+      let sub = 'Ready to assist';
+
+      if (isBusy) { dotClass = 'busy';
+        label = 'Busy';
+        sub = 'In a meeting / unavailable'; } else if (isAway) { dotClass = 'away';
+        label = 'Away';
+        sub = 'Outside hours'; } else { dotClass = '';
+        label = 'Online';
+        sub = 'Ready to assist'; }
+
+      sideStatusDot.className = `status-dot-big ${dotClass}`;
+      sideStatusText.textContent = label;
+      sideStatusSub.textContent = sub;
+      chatStatusLabel.textContent = label;
+      chatStatusLabel.style.color = isBusy ? 'var(--danger)' : 'var(--success)';
+
+      if (isBusy || isAway) {
+        statusBanner.classList.remove('hidden');
+        bannerText.textContent = isBusy ? 'Nathan is busy — I\'ll handle your query.' :
+          'Nathan is away. I\'ll take a message.';
+      } else {
+        statusBanner.classList.add('hidden');
+      }
+
+      if (adminStatusDisplay) {
+        adminStatusDisplay.textContent = label;
+        adminStatusDisplay.style.color = isBusy ? 'var(--danger)' : isAway ? 'var(--warning)' : 'var(--success)';
+      }
+      localStorage.setItem('deputyNathan_status', status);
+    }
+
+    function setStatus(newStatus) {
+      status = newStatus;
+      updateStatusUI();
+    }
+
+    // ================================================================
+    //  5. TICKETS
+    // ================================================================
+    function createTicket(title, description, escalatedFrom = null) {
+      const ticket = {
+        id: nextTicketId++,
+        title: title || 'Untitled ticket',
+        description: description || 'No details provided.',
+        status: 'open',
+        created: new Date().toISOString(),
+        escalatedFrom: escalatedFrom,
+      };
+      tickets.push(ticket);
+      localStorage.setItem('deputyNathan_tickets', JSON.stringify(tickets));
+      localStorage.setItem('deputyNathan_nextTicketId', String(nextTicketId));
+      renderTickets();
+      updateBadges();
+      showToast(`Ticket #${ticket.id} created: "${ticket.title}"`, 'success');
+      return ticket;
+    }
+
+    function updateTicketStatus(id, newStatus) {
+      const ticket = tickets.find(t => t.id === id);
+      if (ticket) {
+        ticket.status = newStatus;
+        localStorage.setItem('deputyNathan_tickets', JSON.stringify(tickets));
+        renderTickets();
+        updateBadges();
+        showToast(`Ticket #${id} updated to ${newStatus}`, 'info');
+      }
+    }
+
+    function renderTickets() {
+      if (tickets.length === 0) {
+        ticketList.innerHTML = `<div class="ticket-empty">No tickets yet. Escalate a question from chat, or create one.</div>`;
+        document.getElementById('openCount').textContent = '0';
+        document.getElementById('progressCount').textContent = '0';
+        document.getElementById('resolvedCount').textContent = '0';
+        return;
+      }
+
+      const open = tickets.filter(t => t.status === 'open').length;
+      const inProgress = tickets.filter(t => t.status === 'in-progress').length;
+      const resolved = tickets.filter(t => t.status === 'resolved').length;
+      document.getElementById('openCount').textContent = open;
+      document.getElementById('progressCount').textContent = inProgress;
+      document.getElementById('resolvedCount').textContent = resolved;
+
+      let html = '';
+      tickets.slice().reverse().forEach(t => {
+        const statusClass = t.status;
+        const statusLabel = t.status.charAt(0).toUpperCase() + t.status.slice(1);
+        const date = new Date(t.created);
+        const dateStr = date.toLocaleDateString() + ' ' + date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        html += `
+                <div class="ticket-item" data-id="${t.id}">
+                    <div class="ticket-info">
+                        <div class="title">#${t.id} — ${escapeHtml(t.title)}</div>
+                        <div class="desc">${escapeHtml(t.description)}</div>
+                        <div class="meta">${dateStr} ${t.escalatedFrom ? '· Escalated from chat' : ''}</div>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                        <span class="ticket-status ${statusClass}">${statusLabel}</span>
+                        <select onchange="updateTicketStatus(${t.id}, this.value)" style="background:var(--bg-primary);color:var(--text-primary);border:1px solid var(--border);border-radius:40px;padding:4px 10px;font-size:11px;font-family:'Inter',sans-serif;">
+                            <option value="open" ${t.status === 'open' ? 'selected' : ''}>Open</option>
+                            <option value="in-progress" ${t.status === 'in-progress' ? 'selected' : ''}>In Progress</option>
+                            <option value="resolved" ${t.status === 'resolved' ? 'selected' : ''}>Resolved</option>
+                        </select>
+                    </div>
+                </div>
+            `;
+      });
+      ticketList.innerHTML = html;
+    }
+
+    // ================================================================
+    //  6. APPOINTMENTS
+    // ================================================================
+    function createAppointment(date, time, topic, booker = 'Employee') {
+      const appt = {
+        id: nextApptId++,
+        date: date,
+        time: time,
+        topic: topic || 'General discussion',
+        status: 'booked',
+        booker: booker,
+        created: new Date().toISOString(),
+      };
+      appointments.push(appt);
+      localStorage.setItem('deputyNathan_appointments', JSON.stringify(appointments));
+      localStorage.setItem('deputyNathan_nextApptId', String(nextApptId));
+      renderAppointments();
+      updateBadges();
+      showToast(`Appointment booked: ${date} at ${time}`, 'success');
+      return appt;
+    }
+
+    function renderAppointments() {
+      if (appointments.length === 0) {
+        appointmentGrid.innerHTML = `<div class="appointment-empty">No appointments booked yet.</div>`;
+        return;
+      }
+
+      let html = '';
+      appointments.slice().reverse().forEach(a => {
+        const statusClass = a.status;
+        html += `
+                <div class="appointment-card">
+                    <div class="slot">${a.time}</div>
+                    <div class="date">${a.date} · ${a.booker}</div>
+                    <div class="topic">${escapeHtml(a.topic)}</div>
+                    <span class="status-pill ${statusClass}">${a.status}</span>
+                </div>
+            `;
+      });
+      appointmentGrid.innerHTML = html;
+    }
+
+    // ================================================================
+    //  7. BADGES
+    // ================================================================
+    function updateBadges() {
+      const openTickets = tickets.filter(t => t.status === 'open' || t.status === 'in-progress').length;
+      document.getElementById('ticketBadge').textContent = openTickets;
+      document.getElementById('ticketBadge').style.display = openTickets > 0 ? 'inline-block' : 'none';
+
+      const upcoming = appointments.filter(a => a.status === 'booked').length;
+      document.getElementById('apptBadge').textContent = upcoming;
+      document.getElementById('apptBadge').style.display = upcoming > 0 ? 'inline-block' : 'none';
+    }
+
+    // ================================================================
+    //  8. KB & AUDIT
+    // ================================================================
+    function updateKbStatus() {
+      const len = kbTextarea.value.length;
+      kbStatus.textContent = len > 0 ? `${len} chars` : '0 chars';
+    }
+
+    function renderAuditLog() {
+      if (auditLog.length === 0) {
+        auditLogContainer.innerHTML = `<div style="opacity:0.5;font-style:italic;">No interactions yet</div>`;
+        return;
+      }
+      let html = '';
+      auditLog.slice(0, 15).forEach(entry => {
+        html += `<div style="padding:4px 0;border-bottom:1px solid var(--border);font-size:11px;">
+                    <span style="color:var(--text-secondary);">${entry.time || 'just now'}</span>
+                    <span style="color:var(--text-primary);"> — ${escapeHtml(entry.q).slice(0,40)}${entry.q.length > 40 ? '…' : ''}</span>
+                 </div>`;
+      });
+      auditLogContainer.innerHTML = html;
+    }
+
+    function addAuditEntry(question, answer) {
+      auditLog.unshift({ q: question, a: answer, time: new Date().toLocaleTimeString() });
+      if (auditLog.length > 100) auditLog.pop();
+      localStorage.setItem('deputyNathan_audit', JSON.stringify(auditLog));
+      renderAuditLog();
+    }
+
+    function escapeHtml(text) {
+      if (!text) return '';
+      return text.replace(/</g, '&lt;').replace(/>/g, '&gt;').slice(0, 280);
+    }
+
+    // ================================================================
+    //  9. SERENA WEBSOCKET ENGINE
+    // ================================================================
+    function sendToSerena(message, onChunk, onComplete, onError) {
+      const ws = new WebSocket(SERENA_WS_URL);
+      let fullResponse = '';
+
+      const systemPrompt = `You are Deputy Nathan, an AI office assistant and legal researcher for a Kenyan law firm.
+        You help with:
+        - Kenyan law: insurance, conveyancing, execution, company law, contracts, employment.
+        - Office procedures, policies, and general queries.
+        - You can review uploaded documents (OCR/PDF text is provided).
+        - If a question is complex, urgent, or outside your knowledge, suggest creating a ticket for Nathan.
+        - Be professional, precise, and helpful. Use bullet points when useful.
+        - Keep responses concise (under 200 words unless more is needed).
+
+        Knowledge Base: ${kbContent || 'No custom policies loaded.'}
+        `;
+
+      ws.addEventListener('open', () => {
+        ws.send(JSON.stringify({
+          chatId: chatId,
+          appId: 'after-consumer',
+          systemPrompt: systemPrompt,
+          message: message,
+        }));
+      });
+
+      ws.onmessage = (event) => {
+        const chunk = event.data;
+        fullResponse += chunk;
+        onChunk(chunk);
+      };
+
+      ws.onclose = (event) => {
+        if (event.code === 1000) {
+          onComplete(fullResponse);
+        } else {
+          onError('Serena connection closed unexpectedly.');
+        }
+        ws = null;
+      };
+
+      ws.onerror = (error) => {
+        onError('Serena WebSocket error.');
+        ws = null;
+      };
+
+      websocket = ws;
+    }
+
+    // ================================================================
+    //  10. FILE PROCESSING
+    // ================================================================
+    async function extractFileContent(file) {
+      const fileType = file.type;
+      if (fileType.startsWith('image/')) {
+        try {
+          const result = await Tesseract.recognize(file, 'eng', { logger: (m) => {} });
+          return result.data.text.trim() || '[No text extracted from image]';
+        } catch (err) {
+          return '[OCR failed]';
+        }
+      } else if (fileType === 'application/pdf' || file.name.endsWith('.pdf')) {
+        try {
+          const arrayBuffer = await file.arrayBuffer();
+          const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+          let fullText = '';
+          for (let i = 1; i <= pdf.numPages; i++) {
+            const page = await pdf.getPage(i);
+            const content = await page.getTextContent();
+            const strings = content.items.map(item => item.str);
+            fullText += strings.join(' ') + '\n';
+          }
+          return fullText.trim() || '[No text extracted from PDF]';
+        } catch (err) {
+          return '[PDF extraction failed]';
+        }
+      } else {
+        return '[Unsupported file type]';
+      }
+    }
+
+    // ================================================================
+    //  11. CHAT LOGIC
+    // ================================================================
+    function appendMessage(role, content, time = null) {
+      const div = document.createElement('div');
+      div.className = `message ${role}`;
+      const ts = time || new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      div.innerHTML = `${content}<span class="msg-time">${ts}</span>`;
+      chatMessages.appendChild(div);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+      return div;
+    }
+
+    function showTicketCreatedInChat(ticketId) {
+      const div = document.createElement('div');
+      div.className = 'message bot';
+      const ts = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      div.innerHTML = `
+                <i class="fas fa-ticket-alt" style="color:var(--warning);margin-right:6px;"></i>
+                <strong>Ticket #${ticketId} created</strong> – Nathan will review it.
+                <div class="ticket-created"><i class="fas fa-ticket-alt"></i> Escalated to Nathan</div>
+                <span class="msg-time">${ts}</span>
+            `;
+      chatMessages.appendChild(div);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    async function sendMessage(escalate = false) {
+      const text = chatInput.value.trim();
+      if (!text && !currentFile) return;
+      if (isProcessing) return;
+
+      isProcessing = true;
+      sendBtn.disabled = true;
+      typingIndicator.style.display = 'flex';
+
+      let userDisplayText = text || '📎 Document uploaded';
+      let userPayload = text || 'I uploaded a document.';
+
+      let fileContent = '';
+      if (currentFile) {
+        const fname = currentFile.name;
+        userDisplayText = `${text || '📎 Document'}\n\n📄 File: ${fname}`;
+        fileContent = await extractFileContent(currentFile);
+        userPayload += `\n\n[File: ${fname}]\nContent: ${fileContent}`;
+        currentFile = null;
+        filePreviewBadge.style.display = 'none';
+        fileName.textContent = '';
+      }
+
+      appendMessage('user', userDisplayText);
+
+      // If escalate flag is true, create a ticket immediately
+      if (escalate && text) {
+        const ticket = createTicket(
+          text.slice(0, 60) + (text.length > 60 ? '…' : ''),
+          text + (fileContent ? `\n\nAttached document: ${fileContent.slice(0, 300)}` : ''),
+          'chat'
+        );
+        showTicketCreatedInChat(ticket.id);
+        typingIndicator.style.display = 'none';
+        sendBtn.disabled = false;
+        isProcessing = false;
+        chatInput.value = '';
+        chatInput.style.height = 'auto';
+        return;
+      }
+
+      // Streaming bot response
+      const botMsgDiv = document.createElement('div');
+      botMsgDiv.className = 'message bot';
+      const ts = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      botMsgDiv.innerHTML = `<span id="streamingReply"></span><span class="msg-time">${ts}</span>`;
+      chatMessages.appendChild(botMsgDiv);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+
+      let fullReply = '';
+
+      sendToSerena(userPayload,
+        (chunk) => {
+          const span = document.getElementById('streamingReply');
+          if (span) {
+            span.textContent += chunk;
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+          }
+        },
+        (full) => {
+          fullReply = full;
+          const span = document.getElementById('streamingReply');
+          if (span) span.textContent = full;
+          addAuditEntry(text || '[Document]', full);
+
+          // If the AI suggests escalation, offer to create ticket
+          if (full.toLowerCase().includes('ticket') || full.toLowerCase().includes('escalate') ||
+            full.toLowerCase().includes('nathan')) {
+            const suggestDiv = document.createElement('div');
+            suggestDiv.className = 'message bot';
+            const ts2 = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            suggestDiv.innerHTML = `
+                        <i class="fas fa-lightbulb" style="color:var(--warning);margin-right:6px;"></i>
+                        Need Nathan's personal attention? 
+                        <button onclick="escalateFromSuggestion('${escapeHtml(text || 'Document query')}', '${escapeHtml(fullReply)}')" 
+                                style="background:rgba(251,191,36,0.12);border:1px solid rgba(251,191,36,0.2);color:var(--warning);padding:4px 14px;border-radius:40px;cursor:pointer;font-weight:600;font-size:12px;font-family:'Inter',sans-serif;margin-left:8px;">
+                            <i class="fas fa-arrow-up"></i> Create Ticket
+                        </button>
+                        <span class="msg-time">${ts2}</span>
+                    `;
+            chatMessages.appendChild(suggestDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+          }
+
+          typingIndicator.style.display = 'none';
+          sendBtn.disabled = false;
+          isProcessing = false;
+          chatInput.value = '';
+          chatInput.style.height = 'auto';
+          websocket = null;
+        },
+        (err) => {
+          const span = document.getElementById('streamingReply');
+          if (span) span.textContent = `⚠️ Error: ${err}`;
+          showToast(`Error: ${err}`, 'error');
+          typingIndicator.style.display = 'none';
+          sendBtn.disabled = false;
+          isProcessing = false;
+          chatInput.value = '';
+          chatInput.style.height = 'auto';
+          websocket = null;
+        }
+      );
+    }
+
+    // Expose for inline onclick
+    window.escalateFromSuggestion = function(title, context) {
+      const ticket = createTicket(
+        title.slice(0, 60) + (title.length > 60 ? '…' : ''),
+        context || 'Escalated from chat suggestion.',
+        'chat'
+      );
+      showTicketCreatedInChat(ticket.id);
+      showToast(`Ticket #${ticket.id} created from suggestion.`, 'success');
+    };
+
+    // ================================================================
+    //  12. MODALS
+    // ================================================================
+    function openModal(html) {
+      modalContent.innerHTML = html;
+      modalOverlay.classList.add('open');
+    }
+
+    function closeModal() {
+      modalOverlay.classList.remove('open');
+    }
+
+    modalOverlay.addEventListener('click', (e) => {
+      if (e.target === modalOverlay) closeModal();
+    });
+
+    // New Ticket Modal
+    function showNewTicketModal() {
+      openModal(`
+                <h3><i class="fas fa-ticket-alt" style="color:var(--warning);margin-right:10px;"></i> Create Ticket</h3>
+                <div class="modal-sub">Escalate an issue for Nathan's personal attention.</div>
+                <div class="form-group">
+                    <label>Title</label>
+                    <input type="text" id="ticketTitleInput" placeholder="Brief summary..." />
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="ticketDescInput" placeholder="Provide details..."></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button class="btn-secondary" onclick="closeModal()">Cancel</button>
+                    <button class="btn-primary" id="modalCreateTicketBtn">Create Ticket</button>
+                </div>
+            `);
+      document.getElementById('modalCreateTicketBtn').addEventListener('click', () => {
+        const title = document.getElementById('ticketTitleInput').value.trim() || 'Untitled';
+        const desc = document.getElementById('ticketDescInput').value.trim() || 'No details.';
+        createTicket(title, desc, 'manual');
+        closeModal();
+      });
+    }
+
+    // Book Appointment Modal
+    function showBookApptModal() {
+      const today = new Date().toISOString().split('T')[0];
+      openModal(`
+                <h3><i class="fas fa-calendar-plus" style="color:var(--gold);margin-right:10px;"></i> Book Appointment</h3>
+                <div class="modal-sub">Schedule time with Nathan.</div>
+                <div class="form-group">
+                    <label>Date</label>
+                    <input type="date" id="apptDateInput" value="${today}" min="${today}" />
+                </div>
+                <div class="form-group">
+                    <label>Time</label>
+                    <select id="apptTimeInput">
+                        <option value="09:00">09:00</option>
+                        <option value="09:30">09:30</option>
+                        <option value="10:00" selected>10:00</option>
+                        <option value="10:30">10:30</option>
+                        <option value="11:00">11:00</option>
+                        <option value="11:30">11:30</option>
+                        <option value="12:00">12:00</option>
+                        <option value="14:00">14:00</option>
+                        <option value="14:30">14:30</option>
+                        <option value="15:00">15:00</option>
+                        <option value="15:30">15:30</option>
+                        <option value="16:00">16:00</option>
+                        <option value="16:30">16:30</option>
+                        <option value="17:00">17:00</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Topic / Reason</label>
+                    <input type="text" id="apptTopicInput" placeholder="What would you like to discuss?" />
+                </div>
+                <div class="modal-actions">
+                    <button class="btn-secondary" onclick="closeModal()">Cancel</button>
+                    <button class="btn-primary" id="modalBookApptBtn">Book</button>
+                </div>
+            `);
+      document.getElementById('modalBookApptBtn').addEventListener('click', () => {
+        const date = document.getElementById('apptDateInput').value;
+        const time = document.getElementById('apptTimeInput').value;
+        const topic = document.getElementById('apptTopicInput').value.trim() || 'General discussion';
+        if (date && time) {
+          createAppointment(date, time, topic);
+          closeModal();
+        } else {
+          showToast('Please select a date and time.', 'error');
+        }
+      });
+    }
+
+    // ================================================================
+    //  13. NAVIGATION
+    // ================================================================
+    function switchView(view) {
+      document.querySelectorAll('.sidebar-nav a').forEach(a => a.classList.remove('active'));
+      chatView.classList.remove('active');
+      ticketsView.classList.remove('active');
+      appointmentsView.classList.remove('active');
+
+      if (view === 'chat') {
+        chatView.classList.add('active');
+        document.getElementById('navChat').classList.add('active');
+        document.title = 'Deputy Nathan · Chat';
+      } else if (view === 'tickets') {
+        ticketsView.classList.add('active');
+        document.getElementById('navTickets').classList.add('active');
+        document.title = 'Deputy Nathan · Tickets';
+        renderTickets();
+      } else if (view === 'appointments') {
+        appointmentsView.classList.add('active');
+        document.getElementById('navAppointments').classList.add('active');
+        document.title = 'Deputy Nathan · Appointments';
+        renderAppointments();
+      }
+      sidebar.classList.remove('open');
+      sidebarOverlay.classList.remove('open');
+    }
+
+    document.getElementById('navChat').addEventListener('click', () => switchView('chat'));
+    document.getElementById('navTickets').addEventListener('click', () => switchView('tickets'));
+    document.getElementById('navAppointments').addEventListener('click', () => switchView('appointments'));
+
+    // ================================================================
+    //  14. ADMIN PANEL
+    // ================================================================
+    let adminOpen = false;
+    document.getElementById('adminToggleBtn').addEventListener('click', () => {
+      adminOpen = !adminOpen;
+      adminPanel.classList.toggle('open', adminOpen);
+      document.getElementById('adminToggleBtn').classList.toggle('active', adminOpen);
+      if (adminOpen) {
+        kbTextarea.value = kbContent;
+        updateKbStatus();
+        renderAuditLog();
+      }
+    });
+
+    // KB save/clear
+    saveKbBtn.addEventListener('click', () => {
+      kbContent = kbTextarea.value;
+      localStorage.setItem('deputyNathan_kb', kbContent);
+      updateKbStatus();
+      showToast('Knowledge Base saved.', 'success');
+    });
+    clearKbBtn.addEventListener('click', () => {
+      kbTextarea.value = '';
+      kbContent = '';
+      localStorage.removeItem('deputyNathan_kb');
+      updateKbStatus();
+      showToast('Knowledge Base cleared.', 'info');
+    });
+    kbTextarea.addEventListener('input', updateKbStatus);
+
+    // Status buttons in admin
+    document.querySelectorAll('.admin-btn[data-status]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const s = btn.dataset.status;
+        setStatus(s);
+        showToast(`Status set to ${s}`, 'info');
+      });
+    });
+
+    // ================================================================
+    //  15. EVENT LISTENERS
+    // ================================================================
+    hamburgerBtn.addEventListener('click', () => {
+      sidebar.classList.toggle('open');
+      sidebarOverlay.classList.toggle('open');
+    });
+    sidebarOverlay.addEventListener('click', () => {
+      sidebar.classList.remove('open');
+      sidebarOverlay.classList.remove('open');
+    });
+
+    // Send
+    sendBtn.addEventListener('click', () => sendMessage(false));
+    chatInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        sendMessage(false);
+      }
+    });
+    chatInput.addEventListener('input', () => {
+      chatInput.style.height = 'auto';
+      chatInput.style.height = Math.min(chatInput.scrollHeight, 100) + 'px';
+    });
+
+    // Escalate
+    escalateBtn.addEventListener('click', () => {
+      const text = chatInput.value.trim();
+      if (!text && !currentFile) {
+        showToast('Please type a question or attach a document first.', 'warning');
+        return;
+      }
+      sendMessage(true);
+    });
+
+    // New Ticket
+    newTicketBtn.addEventListener('click', showNewTicketModal);
+
+    // Book Appointment
+    bookApptBtn.addEventListener('click', showBookApptModal);
+
+    // File attachment
+    attachBtn.addEventListener('click', () => fileInput.click());
+    fileInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const allowed = ['image/', 'application/pdf'];
+      if (!allowed.some(t => file.type.startsWith(t)) && !file.name.endsWith('.pdf')) {
+        showToast('Please select an image or PDF.', 'error');
+        fileInput.value = '';
+        return;
+      }
+      currentFile = file;
+      const icon = file.type.startsWith('image/') ? 'fa-image' : 'fa-file-pdf';
+      filePreviewBadge.querySelector('.file-icon').innerHTML = `<i class="fas ${icon}"></i>`;
+      fileName.textContent = file.name.length > 18 ? file.name.slice(0, 14) + '…' : file.name;
+      filePreviewBadge.style.display = 'flex';
+      fileInput.value = '';
+    });
+    removeFileBtn.addEventListener('click', () => {
+      currentFile = null;
+      filePreviewBadge.style.display = 'none';
+      fileName.textContent = '';
+    });
+
+    // ================================================================
+    //  16. PWA
+    // ================================================================
+    (function registerSW() {
+      try {
+        const swCode = `
+                self.addEventListener('install', e => {
+                    e.waitUntil(
+                        caches.open('deputy-nathan-v1').then(c => {
+                            return c.addAll(['/']);
+                        })
+                    );
+                    self.skipWaiting();
+                });
+                self.addEventListener('activate', e => {
+                    e.waitUntil(clients.claim());
+                });
+                self.addEventListener('fetch', e => {
+                    e.respondWith(
+                        caches.match(e.request).then(r => r || fetch(e.request))
+                    );
+                });
+            `;
+        const blob = new Blob([swCode], { type: 'application/javascript' });
+        const swUrl = URL.createObjectURL(blob);
+        navigator.serviceWorker.register(swUrl, { scope: '/' }).then(() => {
+          if (window.navigator.standalone === false || window.matchMedia('(display-mode: standalone)')
+            .matches === false) {
+            navInstall.style.display = 'flex';
+          }
+        }).catch(() => {});
+      } catch (e) {}
+
+      const manifest = {
+        name: 'Deputy Nathan',
+        short_name: 'Deputy',
+        description: 'Ticket & Appointment Hub',
+        start_url: '/',
+        display: 'standalone',
+        background_color: '#0a0e1a',
+        theme_color: '#0a0e1a',
+        icons: [{
+          src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%236366f1'/%3E%3Ctext x='50' y='68' font-size='44' font-family='Arial' fill='white' text-anchor='middle' font-weight='bold'%3EDN%3C/text%3E%3C/svg%3E",
+          sizes: '512x512',
+          type: 'image/svg+xml',
+          purpose: 'any'
+        }]
+      };
+      const blobManifest = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+      const manifestUrl = URL.createObjectURL(blobManifest);
+      document.querySelector('link[rel="manifest"]').href = manifestUrl;
+    })();
+
+    navInstall.addEventListener('click', () => {
+      showToast('Add to home screen via your browser menu.', 'info');
+    });
+
+    // ================================================================
+    //  17. INIT
+    // ================================================================
+    function init() {
+      const savedStatus = localStorage.getItem('deputyNathan_status');
+      if (savedStatus) status = savedStatus;
+
+      kbTextarea.value = kbContent;
+      updateKbStatus();
+      updateStatusUI();
+      renderAuditLog();
+      renderTickets();
+      renderAppointments();
+      updateBadges();
+
+      setTimeout(() => {
+        showToast('Deputy Nathan is live. Ask me anything!', 'success');
+      }, 600);
+
+      if (window.matchMedia('(display-mode: standalone)').matches) {
+        navInstall.style.display = 'none';
+      } else {
+        setTimeout(() => {
+          if (auditLog.length < 2) {
+            showToast('📲 Install this app for the best experience.', 'info');
+          }
+        }, 2000);
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>
