@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Deputy Nathan · Ticket & Appointment Hub</title>
+  <title>Deputy Nathan · Professional office heartbeat</title>
 
   <!-- PWA Meta -->
   <link rel="manifest" href="/manifest.json" />
@@ -12,25 +12,27 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 
   <!-- Favicon -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%236366f1'/%3E%3Ctext x='50' y='68' font-size='44' font-family='Arial' fill='white' text-anchor='middle' font-weight='bold'%3EDN%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23d4af37'/%3E%3Ctext x='50' y='68' font-size='44' font-family='Arial' fill='%230a0e1a' text-anchor='middle' font-weight='bold'%3EDN%3C/text%3E%3C/svg%3E" />
 
-  <!-- Google Fonts & Icons -->
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
 
-  <!-- Tesseract.js for OCR -->
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- Tesseract OCR -->
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js">
   </script>
 
-  <!-- PDF.js for PDF text extraction -->
+  <!-- PDF.js -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js">
   </script>
 
   <style>
     /* ================================================================
-       RESET & VARIABLES – Cyberpunk / Premium Dark Theme
+       ROOT – Professional Dark Theme
        ================================================================ */
     *,
     *::before,
@@ -40,54 +42,83 @@
       box-sizing: border-box;
     }
     :root {
-      --bg-primary: #0a0e1a;
-      --bg-secondary: #111827;
-      --bg-card: #1a2236;
-      --bg-card-hover: #24304a;
-      --text-primary: #f1f5f9;
-      --text-secondary: #94a3b8;
+      --bg-deep: #080c18;
+      --bg-primary: #0d1326;
+      --bg-secondary: #141c34;
+      --bg-card: #1a2442;
+      --bg-card-hover: #222f54;
+      --bg-input: #0d1326;
+      --text-primary: #f0f2f8;
+      --text-secondary: #8892b0;
+      --text-muted: #4a5578;
+      --gold: #d4af37;
+      --gold-light: #e8d5a3;
+      --gold-glow: rgba(212, 175, 55, 0.15);
       --accent: #6366f1;
-      --accent-glow: rgba(99, 102, 241, 0.3);
-      --gold: #fbbf24;
-      --gold-glow: rgba(251, 191, 36, 0.25);
+      --accent-glow: rgba(99, 102, 241, 0.2);
       --success: #34d399;
       --danger: #f87171;
       --warning: #fbbf24;
       --border: rgba(255, 255, 255, 0.06);
-      --shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+      --border-light: rgba(255, 255, 255, 0.08);
+      --shadow: 0 8px 40px rgba(0, 0, 0, 0.5);
+      --shadow-glow: 0 8px 40px rgba(212, 175, 55, 0.08);
       --radius: 16px;
       --radius-sm: 10px;
-      --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      --radius-xs: 6px;
+      --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
     }
     html,
     body {
       height: 100%;
       font-family: 'Inter', -apple-system, sans-serif;
-      background: var(--bg-primary);
+      background: var(--bg-deep);
       color: var(--text-primary);
-      font-size: 15px;
+      font-size: 14px;
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
     }
+    ::selection {
+      background: var(--gold);
+      color: var(--bg-deep);
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar {
+      width: 4px;
+      height: 4px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(212, 175, 55, 0.25);
+      border-radius: 20px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(212, 175, 55, 0.4);
+    }
+
     #app {
       display: flex;
       height: 100vh;
       width: 100%;
       overflow: hidden;
-      background: var(--bg-primary);
+      background: var(--bg-deep);
     }
 
     /* ================================================================
-       SIDEBAR
+       SIDEBAR – Refined
        ================================================================ */
     .sidebar {
       width: 260px;
-      background: var(--bg-secondary);
+      background: var(--bg-primary);
       border-right: 1px solid var(--border);
       display: flex;
       flex-direction: column;
       flex-shrink: 0;
-      padding: 24px 16px 20px;
+      padding: 20px 14px 16px;
       transition: transform var(--transition);
       z-index: 30;
       overflow-y: auto;
@@ -96,37 +127,37 @@
       display: flex;
       align-items: center;
       gap: 12px;
-      margin-bottom: 32px;
-      padding: 0 8px;
+      padding: 0 6px;
+      margin-bottom: 28px;
     }
     .sidebar-brand .logo {
-      width: 44px;
-      height: 44px;
-      background: linear-gradient(135deg, var(--accent), #818cf8);
-      border-radius: 12px;
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, var(--gold), #b8942a);
+      border-radius: 10px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 20px;
-      font-weight: 800;
-      color: #fff;
-      flex-shrink: 0;
-      box-shadow: 0 0 30px var(--accent-glow);
-    }
-    .sidebar-brand .brand-text h1 {
       font-size: 18px;
       font-weight: 800;
+      color: var(--bg-deep);
+      flex-shrink: 0;
+    }
+    .sidebar-brand .brand-text h1 {
+      font-size: 16px;
+      font-weight: 700;
       color: #fff;
-      letter-spacing: -0.3px;
+      letter-spacing: -0.2px;
       line-height: 1.2;
     }
     .sidebar-brand .brand-text span {
-      font-size: 10px;
+      font-size: 9px;
       color: var(--text-secondary);
       font-weight: 500;
       text-transform: uppercase;
-      letter-spacing: 0.6px;
+      letter-spacing: 0.8px;
     }
+
     .sidebar-nav {
       flex: 1;
       display: flex;
@@ -134,19 +165,19 @@
       gap: 2px;
     }
     .sidebar-nav .nav-label {
-      font-size: 10px;
+      font-size: 9px;
       text-transform: uppercase;
-      letter-spacing: 0.8px;
+      letter-spacing: 1px;
       color: var(--text-secondary);
       opacity: 0.4;
-      padding: 16px 12px 6px;
+      padding: 14px 12px 4px;
       font-weight: 600;
     }
     .sidebar-nav a {
       display: flex;
       align-items: center;
-      gap: 14px;
-      padding: 10px 14px;
+      gap: 12px;
+      padding: 9px 12px;
       border-radius: var(--radius-sm);
       color: var(--text-secondary);
       text-decoration: none;
@@ -162,64 +193,227 @@
     }
     .sidebar-nav a i {
       width: 18px;
-      font-size: 15px;
+      font-size: 14px;
       text-align: center;
+      flex-shrink: 0;
     }
     .sidebar-nav a:hover {
-      background: rgba(255, 255, 255, 0.04);
+      background: rgba(255, 255, 255, 0.03);
       color: #fff;
     }
     .sidebar-nav a.active {
-      background: rgba(99, 102, 241, 0.12);
-      color: #fff;
-      box-shadow: inset 3px 0 0 var(--accent);
+      background: rgba(212, 175, 55, 0.08);
+      color: var(--gold);
+      box-shadow: inset 2px 0 0 var(--gold);
     }
     .sidebar-nav a .badge-count {
       margin-left: auto;
-      background: var(--accent);
-      color: #fff;
-      font-size: 10px;
+      background: var(--gold);
+      color: var(--bg-deep);
+      font-size: 9px;
       font-weight: 700;
-      padding: 1px 8px;
+      padding: 0 7px;
       border-radius: 40px;
-      min-width: 20px;
+      min-width: 18px;
       text-align: center;
+      line-height: 18px;
     }
-    .sidebar-status-footer {
-      margin-top: 16px;
-      padding: 14px 16px;
-      background: rgba(255, 255, 255, 0.03);
+
+    .sidebar-footer {
+      margin-top: 12px;
+      padding: 12px 14px;
+      background: rgba(255, 255, 255, 0.02);
       border-radius: var(--radius-sm);
       border: 1px solid var(--border);
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
-    .sidebar-status-footer .status-dot-big {
-      width: 10px;
-      height: 10px;
+    .sidebar-footer .status-dot {
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
       background: var(--success);
       flex-shrink: 0;
       transition: all 0.3s;
-      box-shadow: 0 0 12px rgba(52, 211, 153, 0.3);
+      box-shadow: 0 0 12px rgba(52, 211, 153, 0.25);
     }
-    .sidebar-status-footer .status-dot-big.busy {
+    .sidebar-footer .status-dot.busy {
       background: var(--danger);
-      box-shadow: 0 0 12px rgba(248, 113, 113, 0.3);
+      box-shadow: 0 0 12px rgba(248, 113, 113, 0.25);
     }
-    .sidebar-status-footer .status-dot-big.away {
+    .sidebar-footer .status-dot.away {
       background: var(--warning);
-      box-shadow: 0 0 12px rgba(251, 191, 36, 0.3);
+      box-shadow: 0 0 12px rgba(251, 191, 36, 0.25);
     }
-    .sidebar-status-footer .status-text {
-      font-size: 13px;
+    .sidebar-footer .status-text {
+      font-size: 12px;
       font-weight: 600;
       color: #fff;
     }
-    .sidebar-status-footer .status-sub {
+    .sidebar-footer .status-sub {
+      font-size: 10px;
+      color: var(--text-secondary);
+    }
+
+    .sidebar-admin-toggle {
+      margin-top: 8px;
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 11px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all var(--transition);
+      font-family: 'Inter', sans-serif;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      justify-content: center;
+    }
+    .sidebar-admin-toggle:hover {
+      background: rgba(255, 255, 255, 0.03);
+      color: #fff;
+    }
+    .sidebar-admin-toggle.active {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    /* Admin Panel (collapsible) */
+    .admin-panel {
+      display: none;
+      padding: 12px 0 4px;
+      border-top: 1px solid var(--border);
+      margin-top: 8px;
+      flex-shrink: 0;
+      max-height: 45vh;
+      overflow-y: auto;
+    }
+    .admin-panel.open {
+      display: block;
+    }
+    .admin-panel .admin-section {
+      margin-bottom: 14px;
+    }
+    .admin-panel .admin-section h4 {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 6px;
+    }
+    .admin-panel .admin-section textarea {
+      width: 100%;
+      padding: 8px 12px;
+      border-radius: var(--radius-xs);
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      color: var(--text-primary);
+      font-size: 12px;
+      font-family: 'Inter', sans-serif;
+      resize: vertical;
+      min-height: 70px;
+      transition: border var(--transition);
+    }
+    .admin-panel .admin-section textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+    .admin-panel .admin-section .btn-row {
+      display: flex;
+      gap: 6px;
+      margin-top: 6px;
+      flex-wrap: wrap;
+    }
+    .admin-panel .admin-section .btn-row button {
+      padding: 4px 14px;
+      border-radius: 40px;
+      border: none;
+      font-weight: 600;
+      font-size: 11px;
+      cursor: pointer;
+      transition: all var(--transition);
+      font-family: 'Inter', sans-serif;
+      background: var(--gold);
+      color: var(--bg-deep);
+    }
+    .admin-panel .admin-section .btn-row button:hover {
+      background: #e8c84a;
+      transform: translateY(-1px);
+    }
+    .admin-panel .admin-section .btn-row button.danger {
+      background: rgba(248, 113, 113, 0.12);
+      color: var(--danger);
+    }
+    .admin-panel .admin-section .btn-row button.danger:hover {
+      background: rgba(248, 113, 113, 0.2);
+    }
+    .admin-panel .admin-section .kb-stats {
+      font-size: 10px;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+    .admin-panel .admin-status-btns {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .admin-panel .admin-status-btns button {
+      padding: 4px 14px;
+      border-radius: 40px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 11px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all var(--transition);
+      font-family: 'Inter', sans-serif;
+    }
+    .admin-panel .admin-status-btns button:hover {
+      background: rgba(255, 255, 255, 0.04);
+      color: #fff;
+    }
+    .admin-panel .admin-status-btns button.active-status {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: rgba(212, 175, 55, 0.06);
+    }
+    .admin-panel .admin-audit {
+      max-height: 100px;
+      overflow-y: auto;
       font-size: 11px;
       color: var(--text-secondary);
+      background: var(--bg-input);
+      border-radius: var(--radius-xs);
+      padding: 6px 10px;
+      border: 1px solid var(--border);
+    }
+    .admin-panel .admin-audit .audit-entry {
+      padding: 3px 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .admin-panel .admin-audit .audit-entry:last-child {
+      border-bottom: none;
+    }
+    .admin-panel .admin-audit .audit-entry .time {
+      opacity: 0.5;
+      font-size: 10px;
+      white-space: nowrap;
+    }
+    .admin-panel .admin-audit .audit-entry .q {
+      color: var(--text-primary);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
     /* ================================================================
@@ -232,7 +426,7 @@
       min-width: 0;
       height: 100vh;
       overflow: hidden;
-      background: var(--bg-primary);
+      background: var(--bg-deep);
     }
     .view {
       display: none;
@@ -249,43 +443,64 @@
        CHAT VIEW
        ================================================================ */
     .chat-header {
-      padding: 16px 28px;
-      background: var(--bg-secondary);
+      padding: 14px 28px;
+      background: var(--bg-primary);
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-shrink: 0;
     }
-    .chat-header .chat-title {
+    .chat-header .left {
       display: flex;
       align-items: center;
       gap: 12px;
     }
-    .chat-header .chat-title h2 {
-      font-size: 17px;
+    .chat-header .left h2 {
+      font-size: 16px;
       font-weight: 700;
       color: #fff;
     }
-    .chat-header .chat-title .badge {
-      background: var(--accent);
-      padding: 2px 12px;
+    .chat-header .left .badge {
+      background: var(--gold);
+      color: var(--bg-deep);
+      padding: 1px 10px;
       border-radius: 40px;
-      font-size: 9px;
+      font-size: 8px;
       font-weight: 700;
-      color: #fff;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.4px;
     }
+    .chat-header .status-label {
+      font-size: 12px;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .chat-header .status-label .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--success);
+      display: inline-block;
+    }
+    .chat-header .status-label .dot.busy {
+      background: var(--danger);
+    }
+    .chat-header .status-label .dot.away {
+      background: var(--warning);
+    }
+
     .status-banner {
-      padding: 8px 28px;
+      padding: 6px 28px;
       font-size: 12px;
       font-weight: 500;
       display: flex;
       align-items: center;
-      gap: 10px;
-      background: rgba(251, 191, 36, 0.08);
-      border-bottom: 1px solid rgba(251, 191, 36, 0.1);
+      gap: 8px;
+      background: rgba(251, 191, 36, 0.06);
+      border-bottom: 1px solid rgba(251, 191, 36, 0.06);
       color: var(--warning);
       flex-shrink: 0;
       transition: all 0.3s;
@@ -293,104 +508,105 @@
     .status-banner.hidden {
       display: none;
     }
+
     .chat-messages {
       flex: 1;
       overflow-y: auto;
       padding: 20px 28px 12px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      background: var(--bg-primary);
+      gap: 8px;
+      background: var(--bg-deep);
     }
     .message {
-      max-width: 76%;
-      padding: 14px 20px;
-      border-radius: 18px;
-      font-size: 14px;
+      max-width: 78%;
+      padding: 12px 18px;
+      border-radius: 14px;
+      font-size: 13px;
       line-height: 1.7;
-      animation: slideUp 0.3s ease;
-      position: relative;
+      animation: fadeUp 0.3s ease;
       word-break: break-word;
     }
     .message.user {
       align-self: flex-end;
-      background: var(--accent);
-      color: #fff;
-      border-bottom-right-radius: 4px;
+      background: var(--gold);
+      color: var(--bg-deep);
+      border-bottom-right-radius: 3px;
     }
     .message.bot {
       align-self: flex-start;
       background: var(--bg-card);
       color: var(--text-primary);
       border: 1px solid var(--border);
-      border-bottom-left-radius: 4px;
+      border-bottom-left-radius: 3px;
     }
-    .message .msg-time {
-      font-size: 10px;
+    .message .time {
+      font-size: 9px;
       opacity: 0.4;
-      margin-top: 6px;
+      margin-top: 4px;
       display: block;
       text-align: right;
     }
-    .message.bot .msg-time {
+    .message.bot .time {
       color: var(--text-secondary);
     }
-    .message.user .msg-time {
-      color: rgba(255, 255, 255, 0.5);
+    .message.user .time {
+      color: rgba(8, 12, 24, 0.5);
     }
     .message .file-tag {
       display: inline-block;
-      background: rgba(99, 102, 241, 0.15);
-      padding: 2px 12px;
+      background: rgba(212, 175, 55, 0.12);
+      padding: 1px 10px;
+      border-radius: 40px;
+      font-size: 9px;
+      font-weight: 600;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+    .message .ticket-badge {
+      display: inline-block;
+      background: rgba(251, 191, 36, 0.1);
+      padding: 3px 12px;
       border-radius: 40px;
       font-size: 10px;
       font-weight: 600;
-      color: var(--accent);
-      margin-bottom: 6px;
-    }
-    .message .ticket-created {
-      display: inline-block;
-      background: rgba(251, 191, 36, 0.12);
-      padding: 4px 14px;
-      border-radius: 40px;
-      font-size: 11px;
-      font-weight: 600;
       color: var(--warning);
-      margin-top: 8px;
-      border: 1px solid rgba(251, 191, 36, 0.15);
+      margin-top: 6px;
+      border: 1px solid rgba(251, 191, 36, 0.08);
     }
-    .message .ticket-created i {
-      margin-right: 6px;
+    .message .ticket-badge i {
+      margin-right: 4px;
     }
-    @keyframes slideUp {
+    @keyframes fadeUp {
       from {
         opacity: 0;
-        transform: translateY(12px);
+        transform: translateY(8px);
       }
       to {
         opacity: 1;
         transform: translateY(0);
       }
     }
+
     .typing-indicator {
       align-self: flex-start;
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 40px;
-      padding: 10px 20px;
+      padding: 8px 18px;
       display: none;
       align-items: center;
-      gap: 10px;
-      font-size: 13px;
+      gap: 8px;
+      font-size: 12px;
       color: var(--text-secondary);
     }
     .typing-indicator .dots span {
       display: inline-block;
-      width: 7px;
-      height: 7px;
-      background: var(--accent);
+      width: 6px;
+      height: 6px;
+      background: var(--gold);
       border-radius: 50%;
-      margin: 0 2px;
+      margin: 0 1px;
       animation: pulseDot 1.4s infinite;
     }
     .typing-indicator .dots span:nth-child(2) {
@@ -401,30 +617,31 @@
     }
     @keyframes pulseDot {
       0%,
-      60%,
+      80%,
       100% {
         transform: scale(0.6);
         opacity: 0.3;
       }
-      30% {
+      40% {
         transform: scale(1);
         opacity: 1;
       }
     }
+
     .chat-input-area {
-      padding: 14px 28px 20px;
-      background: var(--bg-secondary);
+      padding: 12px 28px 18px;
+      background: var(--bg-primary);
       border-top: 1px solid var(--border);
       flex-shrink: 0;
       display: flex;
-      gap: 12px;
+      gap: 10px;
       align-items: flex-end;
     }
     .input-wrapper {
       flex: 1;
-      background: var(--bg-primary);
+      background: var(--bg-input);
       border-radius: 40px;
-      padding: 4px 4px 4px 20px;
+      padding: 3px 3px 3px 18px;
       display: flex;
       align-items: flex-end;
       gap: 6px;
@@ -432,26 +649,26 @@
       transition: all var(--transition);
     }
     .input-wrapper:focus-within {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px var(--accent-glow);
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px var(--gold-glow);
     }
     .input-wrapper textarea {
       flex: 1;
       border: none;
       background: transparent;
       resize: none;
-      padding: 10px 0;
-      font-size: 14px;
+      padding: 8px 0;
+      font-size: 13px;
       outline: none;
-      max-height: 100px;
-      min-height: 22px;
+      max-height: 80px;
+      min-height: 20px;
       line-height: 1.5;
       color: var(--text-primary);
       font-family: 'Inter', sans-serif;
     }
     .input-wrapper textarea::placeholder {
       color: var(--text-secondary);
-      opacity: 0.5;
+      opacity: 0.4;
     }
     .input-actions {
       display: flex;
@@ -460,13 +677,13 @@
       flex-shrink: 0;
     }
     .input-actions button {
-      width: 38px;
-      height: 38px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
       border: none;
       background: transparent;
       color: var(--text-secondary);
-      font-size: 16px;
+      font-size: 14px;
       cursor: pointer;
       transition: all var(--transition);
       display: flex;
@@ -474,92 +691,86 @@
       justify-content: center;
     }
     .input-actions button:hover {
-      background: rgba(255, 255, 255, 0.05);
+      background: rgba(255, 255, 255, 0.04);
       color: #fff;
     }
     .input-actions .send-btn {
-      background: var(--accent);
-      color: #fff;
-      font-size: 15px;
-      box-shadow: 0 0 20px var(--accent-glow);
+      background: var(--gold);
+      color: var(--bg-deep);
+      font-size: 13px;
+      box-shadow: 0 0 20px var(--gold-glow);
     }
     .input-actions .send-btn:hover {
-      background: #818cf8;
-      transform: scale(1.05);
+      background: #e8c84a;
+      transform: scale(1.04);
     }
     .input-actions .send-btn:disabled {
       opacity: 0.4;
       pointer-events: none;
     }
-    .file-preview-badge {
+
+    .file-preview {
       display: none;
       align-items: center;
-      gap: 8px;
-      background: rgba(255, 255, 255, 0.06);
-      padding: 4px 12px 4px 8px;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.04);
+      padding: 3px 10px 3px 6px;
       border-radius: 40px;
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 500;
       color: var(--text-secondary);
       flex-shrink: 0;
       border: 1px solid var(--border);
     }
-    .file-preview-badge .file-icon {
-      width: 24px;
-      height: 24px;
+    .file-preview .icon {
+      width: 20px;
+      height: 20px;
       border-radius: 4px;
-      background: rgba(99, 102, 241, 0.15);
+      background: rgba(212, 175, 55, 0.12);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 12px;
-      color: var(--accent);
+      font-size: 10px;
+      color: var(--gold);
     }
-    .file-preview-badge .remove-file {
+    .file-preview .remove {
       background: none;
       border: none;
       cursor: pointer;
       color: var(--danger);
-      font-size: 13px;
+      font-size: 11px;
       padding: 0 2px;
     }
     #file-input {
       display: none;
     }
 
-    /* Escalation button */
-    .escalate-btn-wrap {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-      flex-shrink: 0;
-    }
     .escalate-btn {
-      padding: 8px 16px;
+      padding: 7px 16px;
       border-radius: 40px;
-      border: 1px solid rgba(251, 191, 36, 0.2);
-      background: rgba(251, 191, 36, 0.06);
+      border: 1px solid rgba(251, 191, 36, 0.15);
+      background: rgba(251, 191, 36, 0.05);
       color: var(--warning);
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 600;
       cursor: pointer;
       transition: all var(--transition);
       font-family: 'Inter', sans-serif;
       white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
     .escalate-btn:hover {
-      background: rgba(251, 191, 36, 0.12);
-      border-color: rgba(251, 191, 36, 0.3);
-    }
-    .escalate-btn i {
-      margin-right: 4px;
+      background: rgba(251, 191, 36, 0.1);
+      border-color: rgba(251, 191, 36, 0.25);
     }
 
     /* ================================================================
        TICKETS VIEW
        ================================================================ */
     .tickets-view {
-      padding: 24px 28px 28px;
+      padding: 20px 28px 28px;
       overflow-y: auto;
       flex: 1;
     }
@@ -567,43 +778,44 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 24px;
+      margin-bottom: 20px;
       flex-wrap: wrap;
       gap: 12px;
     }
     .tickets-view .page-header h2 {
-      font-size: 22px;
+      font-size: 20px;
       font-weight: 700;
       color: #fff;
     }
     .tickets-view .page-header h2 i {
-      color: var(--accent);
-      margin-right: 12px;
+      color: var(--gold);
+      margin-right: 10px;
     }
     .tickets-view .page-header .sub {
       color: var(--text-secondary);
-      font-size: 13px;
+      font-size: 12px;
     }
+
     .ticket-stats {
       display: flex;
-      gap: 16px;
-      margin-bottom: 24px;
+      gap: 12px;
+      margin-bottom: 20px;
       flex-wrap: wrap;
     }
     .ticket-stat {
       background: var(--bg-card);
-      padding: 12px 20px;
+      padding: 10px 18px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border);
-      min-width: 100px;
+      min-width: 80px;
     }
     .ticket-stat .num {
-      font-size: 24px;
+      font-size: 22px;
       font-weight: 700;
       color: #fff;
     }
     .ticket-stat .label {
-      font-size: 11px;
+      font-size: 10px;
       color: var(--text-secondary);
       text-transform: uppercase;
       letter-spacing: 0.4px;
@@ -621,81 +833,131 @@
     .ticket-list {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
     }
     .ticket-item {
       background: var(--bg-card);
       border-radius: var(--radius-sm);
-      padding: 16px 20px;
+      padding: 14px 18px;
       border: 1px solid var(--border);
       transition: all var(--transition);
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px;
       cursor: pointer;
     }
     .ticket-item:hover {
-      border-color: rgba(99, 102, 241, 0.2);
+      border-color: rgba(212, 175, 55, 0.15);
       background: var(--bg-card-hover);
     }
-    .ticket-item .ticket-info {
+    .ticket-item .info {
       flex: 1;
-      min-width: 180px;
+      min-width: 160px;
     }
-    .ticket-item .ticket-info .title {
+    .ticket-item .info .title {
       font-weight: 600;
       color: #fff;
-      font-size: 14px;
-    }
-    .ticket-item .ticket-info .desc {
-      color: var(--text-secondary);
       font-size: 13px;
-      margin-top: 2px;
     }
-    .ticket-item .ticket-info .meta {
-      font-size: 11px;
+    .ticket-item .info .desc {
       color: var(--text-secondary);
-      opacity: 0.6;
-      margin-top: 4px;
+      font-size: 12px;
+      margin-top: 1px;
     }
-    .ticket-item .ticket-status {
-      padding: 4px 14px;
+    .ticket-item .info .meta {
+      font-size: 10px;
+      color: var(--text-secondary);
+      opacity: 0.5;
+      margin-top: 3px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .ticket-item .info .meta .priority {
+      font-weight: 600;
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      padding: 0 8px;
       border-radius: 40px;
-      font-size: 11px;
+    }
+    .ticket-item .info .meta .priority.low {
+      color: var(--success);
+      background: rgba(52, 211, 153, 0.08);
+    }
+    .ticket-item .info .meta .priority.medium {
+      color: var(--warning);
+      background: rgba(251, 191, 36, 0.08);
+    }
+    .ticket-item .info .meta .priority.high {
+      color: var(--danger);
+      background: rgba(248, 113, 113, 0.08);
+    }
+    .ticket-item .info .meta .priority.urgent {
+      color: #f472b6;
+      background: rgba(244, 114, 182, 0.08);
+    }
+
+    .ticket-item .right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .ticket-item .right .status-pill {
+      padding: 2px 12px;
+      border-radius: 40px;
+      font-size: 10px;
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.3px;
     }
-    .ticket-item .ticket-status.open {
-      background: rgba(251, 191, 36, 0.12);
+    .ticket-item .right .status-pill.open {
+      background: rgba(251, 191, 36, 0.1);
       color: var(--warning);
     }
-    .ticket-item .ticket-status.in-progress {
-      background: rgba(99, 102, 241, 0.12);
+    .ticket-item .right .status-pill.in-progress {
+      background: rgba(99, 102, 241, 0.1);
       color: var(--accent);
     }
-    .ticket-item .ticket-status.resolved {
-      background: rgba(52, 211, 153, 0.12);
+    .ticket-item .right .status-pill.resolved {
+      background: rgba(52, 211, 153, 0.1);
       color: var(--success);
     }
-    .ticket-item .ticket-status.escalated {
-      background: rgba(248, 113, 113, 0.12);
+    .ticket-item .right .status-pill.escalated {
+      background: rgba(248, 113, 113, 0.1);
       color: var(--danger);
+    }
+    .ticket-item .right select {
+      background: var(--bg-input);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+      border-radius: 40px;
+      padding: 3px 10px;
+      font-size: 10px;
+      font-family: 'Inter', sans-serif;
+      cursor: pointer;
+      outline: none;
+    }
+    .ticket-item .right select:focus {
+      border-color: var(--gold);
     }
     .ticket-empty {
       color: var(--text-secondary);
       text-align: center;
-      padding: 60px 20px;
+      padding: 50px 20px;
       font-style: italic;
+      font-size: 13px;
     }
 
     /* ================================================================
        APPOINTMENTS VIEW
        ================================================================ */
     .appointments-view {
-      padding: 24px 28px 28px;
+      padding: 20px 28px 28px;
       overflow-y: auto;
       flex: 1;
     }
@@ -703,114 +965,130 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 24px;
+      margin-bottom: 20px;
       flex-wrap: wrap;
       gap: 12px;
     }
     .appointments-view .page-header h2 {
-      font-size: 22px;
+      font-size: 20px;
       font-weight: 700;
       color: #fff;
     }
     .appointments-view .page-header h2 i {
       color: var(--gold);
-      margin-right: 12px;
+      margin-right: 10px;
     }
     .appointments-view .page-header .sub {
       color: var(--text-secondary);
-      font-size: 13px;
+      font-size: 12px;
     }
-    .appointment-grid {
+
+    .appt-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 14px;
     }
-    .appointment-card {
+    .appt-card {
       background: var(--bg-card);
       border-radius: var(--radius-sm);
-      padding: 18px 20px;
+      padding: 16px 18px;
       border: 1px solid var(--border);
       transition: all var(--transition);
     }
-    .appointment-card:hover {
-      border-color: rgba(251, 191, 36, 0.2);
+    .appt-card:hover {
+      border-color: rgba(212, 175, 55, 0.15);
       background: var(--bg-card-hover);
     }
-    .appointment-card .slot {
+    .appt-card .slot {
       font-weight: 700;
       color: #fff;
-      font-size: 16px;
+      font-size: 15px;
     }
-    .appointment-card .date {
+    .appt-card .date {
       color: var(--text-secondary);
-      font-size: 13px;
+      font-size: 12px;
     }
-    .appointment-card .topic {
+    .appt-card .topic {
       color: var(--text-secondary);
-      font-size: 13px;
+      font-size: 12px;
       margin-top: 6px;
       padding-top: 6px;
       border-top: 1px solid var(--border);
     }
-    .appointment-card .status-pill {
-      display: inline-block;
-      padding: 2px 12px;
-      border-radius: 40px;
-      font-size: 10px;
-      font-weight: 600;
-      margin-top: 8px;
+    .appt-card .booker {
+      font-size: 11px;
+      color: var(--text-secondary);
+      opacity: 0.6;
+      margin-top: 4px;
     }
-    .appointment-card .status-pill.booked {
-      background: rgba(251, 191, 36, 0.12);
+    .appt-card .status-pill {
+      display: inline-block;
+      padding: 1px 10px;
+      border-radius: 40px;
+      font-size: 9px;
+      font-weight: 600;
+      margin-top: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+    .appt-card .status-pill.booked {
+      background: rgba(251, 191, 36, 0.1);
       color: var(--warning);
     }
-    .appointment-card .status-pill.completed {
-      background: rgba(52, 211, 153, 0.12);
+    .appt-card .status-pill.completed {
+      background: rgba(52, 211, 153, 0.1);
       color: var(--success);
     }
-    .appointment-card .status-pill.cancelled {
-      background: rgba(248, 113, 113, 0.12);
+    .appt-card .status-pill.cancelled {
+      background: rgba(248, 113, 113, 0.1);
       color: var(--danger);
     }
-    .appointment-empty {
+
+    .appt-empty {
       color: var(--text-secondary);
       text-align: center;
-      padding: 60px 20px;
+      padding: 50px 20px;
       font-style: italic;
+      font-size: 13px;
     }
+
     .book-slot-btn {
       background: var(--bg-card);
-      border: 1px dashed rgba(251, 191, 36, 0.2);
+      border: 1px dashed rgba(212, 175, 55, 0.15);
       border-radius: var(--radius-sm);
-      padding: 24px;
+      padding: 20px;
       text-align: center;
       color: var(--text-secondary);
       cursor: pointer;
       transition: all var(--transition);
       font-family: 'Inter', sans-serif;
-      font-size: 14px;
+      font-size: 13px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
+      min-height: 120px;
+      justify-content: center;
     }
     .book-slot-btn:hover {
       border-color: var(--gold);
-      background: rgba(251, 191, 36, 0.04);
+      background: rgba(212, 175, 55, 0.04);
       color: #fff;
     }
     .book-slot-btn i {
-      font-size: 24px;
+      font-size: 22px;
       color: var(--gold);
     }
 
-    /* Booking Modal */
+    /* ================================================================
+       MODAL
+       ================================================================ */
     .modal-overlay {
       display: none;
       position: fixed;
       inset: 0;
       background: rgba(0, 0, 0, 0.7);
-      backdrop-filter: blur(8px);
+      backdrop-filter: blur(10px);
       z-index: 100;
       align-items: center;
       justify-content: center;
@@ -831,25 +1109,25 @@
       overflow-y: auto;
     }
     .modal h3 {
-      font-size: 20px;
+      font-size: 18px;
       font-weight: 700;
       color: #fff;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
     .modal .modal-sub {
       color: var(--text-secondary);
-      font-size: 13px;
-      margin-bottom: 20px;
+      font-size: 12px;
+      margin-bottom: 18px;
     }
     .modal .form-group {
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
     .modal .form-group label {
       display: block;
-      font-size: 12px;
+      font-size: 10px;
       font-weight: 600;
       color: var(--text-secondary);
-      margin-bottom: 4px;
+      margin-bottom: 3px;
       text-transform: uppercase;
       letter-spacing: 0.4px;
     }
@@ -857,12 +1135,12 @@
     .modal .form-group select,
     .modal .form-group textarea {
       width: 100%;
-      padding: 10px 14px;
-      border-radius: var(--radius-sm);
+      padding: 8px 14px;
+      border-radius: var(--radius-xs);
       border: 1px solid var(--border);
-      background: var(--bg-primary);
+      background: var(--bg-input);
       color: var(--text-primary);
-      font-size: 14px;
+      font-size: 13px;
       font-family: 'Inter', sans-serif;
       transition: all var(--transition);
     }
@@ -870,39 +1148,39 @@
     .modal .form-group select:focus,
     .modal .form-group textarea:focus {
       outline: none;
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px var(--accent-glow);
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px var(--gold-glow);
     }
     .modal .form-group textarea {
       resize: vertical;
-      min-height: 60px;
+      min-height: 50px;
     }
     .modal .form-group select option {
       background: var(--bg-secondary);
     }
     .modal .modal-actions {
       display: flex;
-      gap: 12px;
-      margin-top: 20px;
+      gap: 10px;
+      margin-top: 18px;
     }
     .modal .modal-actions button {
-      padding: 10px 24px;
+      padding: 8px 22px;
       border-radius: 40px;
       border: none;
       font-weight: 600;
-      font-size: 13px;
+      font-size: 12px;
       cursor: pointer;
       transition: all var(--transition);
       font-family: 'Inter', sans-serif;
     }
     .modal .modal-actions .btn-primary {
-      background: var(--accent);
-      color: #fff;
+      background: var(--gold);
+      color: var(--bg-deep);
       flex: 1;
     }
     .modal .modal-actions .btn-primary:hover {
-      background: #818cf8;
-      box-shadow: 0 0 30px var(--accent-glow);
+      background: #e8c84a;
+      transform: translateY(-1px);
     }
     .modal .modal-actions .btn-secondary {
       background: transparent;
@@ -915,109 +1193,33 @@
     }
 
     /* ================================================================
-       ADMIN DASHBOARD (embedded in sidebar)
-       ================================================================ */
-    .admin-panel {
-      display: none;
-      padding: 16px 20px 20px;
-      background: var(--bg-secondary);
-      border-top: 1px solid var(--border);
-      flex-shrink: 0;
-      max-height: 40vh;
-      overflow-y: auto;
-    }
-    .admin-panel.open {
-      display: block;
-    }
-    .admin-panel .admin-section {
-      margin-bottom: 16px;
-    }
-    .admin-panel .admin-section h4 {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-secondary);
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      margin-bottom: 8px;
-    }
-    .admin-panel .admin-section textarea {
-      width: 100%;
-      padding: 10px 14px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
-      background: var(--bg-primary);
-      color: var(--text-primary);
-      font-size: 13px;
-      font-family: 'Inter', sans-serif;
-      resize: vertical;
-      min-height: 80px;
-    }
-    .admin-panel .admin-section textarea:focus {
-      outline: none;
-      border-color: var(--accent);
-    }
-    .admin-panel .admin-section .btn-row {
-      display: flex;
-      gap: 8px;
-      margin-top: 8px;
-      flex-wrap: wrap;
-    }
-    .admin-panel .admin-section .btn-row button {
-      padding: 6px 16px;
-      border-radius: 40px;
-      border: none;
-      font-weight: 600;
-      font-size: 12px;
-      cursor: pointer;
-      transition: all var(--transition);
-      font-family: 'Inter', sans-serif;
-      background: var(--accent);
-      color: #fff;
-    }
-    .admin-panel .admin-section .btn-row button:hover {
-      background: #818cf8;
-      box-shadow: 0 0 20px var(--accent-glow);
-    }
-    .admin-panel .admin-section .btn-row button.danger {
-      background: rgba(248, 113, 113, 0.15);
-      color: var(--danger);
-    }
-    .admin-panel .admin-section .btn-row button.danger:hover {
-      background: rgba(248, 113, 113, 0.25);
-    }
-    .admin-panel .admin-section .kb-stats {
-      font-size: 11px;
-      color: var(--text-secondary);
-      margin-top: 4px;
-    }
-
-    /* ================================================================
        TOAST
        ================================================================ */
     #toast-container {
       position: fixed;
-      bottom: 24px;
-      right: 24px;
+      bottom: 20px;
+      right: 20px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
       z-index: 999;
-      max-width: 380px;
+      max-width: 360px;
     }
     .toast {
-      padding: 14px 20px;
+      padding: 12px 18px;
       background: var(--bg-card);
       border: 1px solid var(--border);
       color: var(--text-primary);
       border-radius: var(--radius-sm);
       box-shadow: var(--shadow);
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 500;
       animation: slideInRight 0.3s ease;
       display: flex;
       align-items: center;
       gap: 10px;
-      border-left: 3px solid var(--accent);
+      border-left: 3px solid var(--gold);
+      backdrop-filter: blur(8px);
     }
     .toast.error {
       border-left-color: var(--danger);
@@ -1030,7 +1232,7 @@
     }
     @keyframes slideInRight {
       from {
-        transform: translateX(40px);
+        transform: translateX(30px);
         opacity: 0;
       }
       to {
@@ -1040,20 +1242,27 @@
     }
 
     /* ================================================================
-       SCROLLBAR & RESPONSIVE
+       MOBILE
        ================================================================ */
-    ::-webkit-scrollbar {
-      width: 4px;
+    .hamburger {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 20px;
+      color: var(--text-primary);
+      cursor: pointer;
+      padding: 4px 6px;
     }
-    ::-webkit-scrollbar-track {
-      background: transparent;
+    .sidebar-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 25;
+      backdrop-filter: blur(4px);
     }
-    ::-webkit-scrollbar-thumb {
-      background: rgba(99, 102, 241, 0.3);
-      border-radius: 20px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: rgba(99, 102, 241, 0.5);
+    .sidebar-overlay.open {
+      display: block;
     }
 
     @media (max-width: 768px) {
@@ -1071,19 +1280,11 @@
       .sidebar.open {
         transform: translateX(0);
       }
-      .sidebar-overlay {
-        display: none;
-        position: fixed;
-        inset: 0;
-        background: rgba(0, 0, 0, 0.5);
-        z-index: 35;
-        backdrop-filter: blur(4px);
-      }
-      .sidebar-overlay.open {
+      .hamburger {
         display: block;
       }
       .chat-header {
-        padding: 12px 16px;
+        padding: 10px 16px;
       }
       .chat-messages {
         padding: 12px 16px 8px;
@@ -1096,94 +1297,54 @@
         padding-left: 14px;
       }
       .input-actions button {
-        width: 34px;
-        height: 34px;
-        font-size: 14px;
+        width: 32px;
+        height: 32px;
+        font-size: 13px;
       }
       .tickets-view,
       .appointments-view {
-        padding: 16px;
+        padding: 14px 16px 20px;
       }
-      .appointment-grid {
+      .appt-grid {
         grid-template-columns: 1fr;
       }
-      .escalate-btn-wrap {
-        width: 100%;
-        justify-content: flex-end;
-      }
       .escalate-btn {
-        font-size: 11px;
-        padding: 6px 14px;
+        font-size: 10px;
+        padding: 6px 12px;
       }
-      .hamburger {
-        display: block !important;
+      .ticket-item {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .ticket-item .right {
+        justify-content: flex-start;
       }
       .modal {
         padding: 24px;
         margin: 12px;
       }
+      .chat-header .left h2 {
+        font-size: 14px;
+      }
     }
     @media (max-width: 480px) {
       .ticket-stats {
-        gap: 8px;
+        gap: 6px;
       }
       .ticket-stat {
-        padding: 8px 14px;
-        min-width: 70px;
+        padding: 6px 12px;
+        min-width: 60px;
       }
       .ticket-stat .num {
         font-size: 18px;
       }
       .ticket-item {
-        padding: 12px 14px;
-      }
-      .chat-header .chat-title h2 {
-        font-size: 15px;
+        padding: 10px 14px;
       }
       .status-banner {
-        padding: 6px 16px;
+        padding: 4px 16px;
         font-size: 11px;
       }
-    }
-    .hamburger {
-      display: none;
-      background: none;
-      border: none;
-      font-size: 22px;
-      color: var(--text-primary);
-      cursor: pointer;
-      padding: 4px 6px;
-    }
-
-    /* Admin toggle in sidebar */
-    .admin-toggle-btn {
-      margin-top: 8px;
-      padding: 8px 14px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
-      background: transparent;
-      color: var(--text-secondary);
-      font-size: 12px;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all var(--transition);
-      font-family: 'Inter', sans-serif;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      width: 100%;
-      justify-content: center;
-    }
-    .admin-toggle-btn:hover {
-      background: rgba(255, 255, 255, 0.04);
-      color: #fff;
-    }
-    .admin-toggle-btn.active {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-    .admin-toggle-btn i {
-      font-size: 14px;
     }
   </style>
 </head>
@@ -1191,18 +1352,19 @@
 
   <div id="app">
 
-    <!-- Sidebar Overlay (Mobile) -->
+    <!-- Mobile overlay -->
     <div class="sidebar-overlay" id="sidebarOverlay"></div>
 
-    <!-- ==================== SIDEBAR ==================== -->
+    <!-- ===== SIDEBAR ===== -->
     <aside class="sidebar" id="sidebar">
       <div class="sidebar-brand">
         <div class="logo">DN</div>
         <div class="brand-text">
           <h1>Deputy Nathan</h1>
-          <span>Ticket &amp; Appointment Hub</span>
+          <span>· v4.0</span>
         </div>
       </div>
+
       <nav class="sidebar-nav">
         <div class="nav-label">Workspace</div>
         <a class="active" data-view="chat" id="navChat">
@@ -1216,29 +1378,30 @@
           <i class="fas fa-calendar-check"></i> Appointments
           <span class="badge-count" id="apptBadge">0</span>
         </a>
-        <div class="nav-label" style="margin-top:16px;">System</div>
-        <a id="navInstall" style="display:none;"><i class="fas fa-download"></i> Install PWA</a>
+        <div class="nav-label">System</div>
+        <a id="navInstall" style="display:none;">
+          <i class="fas fa-download"></i> Install PWA
+        </a>
       </nav>
 
-      <!-- Status Footer -->
-      <div class="sidebar-status-footer">
-        <div class="status-dot-big" id="sideStatusDot"></div>
+      <!-- Footer -->
+      <div class="sidebar-footer">
+        <div class="status-dot" id="sideStatusDot"></div>
         <div>
           <div class="status-text" id="sideStatusText">Online</div>
           <div class="status-sub" id="sideStatusSub">Ready to assist</div>
         </div>
       </div>
 
-      <!-- Admin Toggle -->
-      <button class="admin-toggle-btn" id="adminToggleBtn">
+      <button class="sidebar-admin-toggle" id="adminToggleBtn">
         <i class="fas fa-cog"></i> Admin Panel
       </button>
 
-      <!-- Admin Panel (collapsible) -->
+      <!-- Admin Panel -->
       <div class="admin-panel" id="adminPanel">
         <div class="admin-section">
-          <h4><i class="fas fa-database" style="margin-right:6px;"></i> Knowledge Base</h4>
-          <textarea id="kbTextarea" placeholder="Paste firm policies, legal notes, or custom instructions here..."></textarea>
+          <h4>Knowledge Base</h4>
+          <textarea id="kbTextarea" placeholder="Firm policies, legal notes, custom instructions…"></textarea>
           <div class="btn-row">
             <button id="saveKbBtn"><i class="fas fa-save"></i> Save</button>
             <button class="danger" id="clearKbBtn"><i class="fas fa-trash"></i> Clear</button>
@@ -1246,38 +1409,38 @@
           </div>
         </div>
         <div class="admin-section">
-          <h4><i class="fas fa-clock" style="margin-right:6px;"></i> Nathan's Availability</h4>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
-            <button class="admin-btn" data-status="free" style="padding:6px 16px;border-radius:40px;border:1px solid var(--border);background:transparent;color:var(--text-secondary);cursor:pointer;font-size:12px;font-weight:500;font-family:'Inter',sans-serif;">🟢 Free</button>
-            <button class="admin-btn" data-status="busy" style="padding:6px 16px;border-radius:40px;border:1px solid var(--border);background:transparent;color:var(--text-secondary);cursor:pointer;font-size:12px;font-weight:500;font-family:'Inter',sans-serif;">🔴 Busy</button>
-            <button class="admin-btn" data-status="away" style="padding:6px 16px;border-radius:40px;border:1px solid var(--border);background:transparent;color:var(--text-secondary);cursor:pointer;font-size:12px;font-weight:500;font-family:'Inter',sans-serif;">🟡 Away</button>
+          <h4>Nathan's Status</h4>
+          <div class="admin-status-btns">
+            <button data-status="free" class="active-status">🟢 Free</button>
+            <button data-status="busy">🔴 Busy</button>
+            <button data-status="away">🟡 Away</button>
           </div>
-          <div style="font-size:11px;color:var(--text-secondary);">Current: <span id="adminStatusDisplay" style="color:var(--success);font-weight:600;">Online</span></div>
+          <div style="font-size:10px;color:var(--text-secondary);margin-top:4px;">
+            Current: <span id="adminStatusDisplay" style="color:var(--success);font-weight:600;">Online</span>
+          </div>
         </div>
         <div class="admin-section">
-          <h4><i class="fas fa-list-ul" style="margin-right:6px;"></i> Audit Log</h4>
-          <div style="max-height:120px;overflow-y:auto;font-size:12px;color:var(--text-secondary);background:var(--bg-primary);border-radius:var(--radius-sm);padding:8px 12px;border:1px solid var(--border);" id="auditLogContainer">
-            <div style="opacity:0.5;font-style:italic;">No interactions yet</div>
+          <h4>Audit Log</h4>
+          <div class="admin-audit" id="auditLogContainer">
+            <div style="opacity:0.4;font-style:italic;font-size:11px;">No interactions yet</div>
           </div>
         </div>
       </div>
     </aside>
 
-    <!-- ==================== MAIN CONTENT ==================== -->
+    <!-- ===== MAIN ===== -->
     <div class="main-content">
 
-      <!-- ===== CHAT VIEW ===== -->
+      <!-- CHAT VIEW -->
       <div class="view active" id="chatView">
         <div class="chat-header">
-          <div style="display:flex;align-items:center;gap:12px;">
+          <div class="left">
             <button class="hamburger" id="hamburgerBtn"><i class="fas fa-bars"></i></button>
-            <div class="chat-title">
-              <h2>Ask Deputy Nathan</h2>
-              <span class="badge">AI</span>
-            </div>
+            <h2>Ask Deputy Nathan</h2>
+            <span class="badge">AI</span>
           </div>
-          <div style="font-size:12px;color:var(--text-secondary);display:flex;align-items:center;gap:8px;">
-            <i class="fas fa-circle" style="color:var(--success);font-size:8px;"></i>
+          <div class="status-label">
+            <span class="dot" id="chatStatusDot"></span>
             <span id="chatStatusLabel">Online</span>
           </div>
         </div>
@@ -1289,48 +1452,46 @@
 
         <div class="chat-messages" id="chatMessages">
           <div class="message bot">
-            <i class="fas fa-bolt" style="margin-right:8px;color:var(--accent);"></i>
-            <strong>Deputy Nathan</strong> – your AI office heartbeat.<br />
-            Ask me anything, or create a <strong>ticket</strong> for Nathan to review later.
-            <span class="msg-time">Just now</span>
+            <i class="fas fa-bolt" style="margin-right:6px;color:var(--gold);"></i>
+            <strong>Deputy Nathan</strong> – your  assistant, for when nathan is busy or away .<br />
+            Ask about anything nahan wou;d addresss.
+            <span class="time">Just now</span>
           </div>
         </div>
 
         <div class="typing-indicator" id="typingIndicator">
-          <i class="fas fa-robot" style="color:var(--accent);"></i>
+          <i class="fas fa-robot" style="color:var(--gold);"></i>
           <span>Deputy is thinking</span>
           <div class="dots"><span></span><span></span><span></span></div>
         </div>
 
         <div class="chat-input-area">
           <div class="input-wrapper">
-            <textarea id="chatInput" rows="1" placeholder="Ask a question, or upload a document..."></textarea>
-            <div class="file-preview-badge" id="filePreviewBadge">
-              <span class="file-icon"><i class="fas fa-file"></i></span>
+            <textarea id="chatInput" rows="1" placeholder="Ask a question, or upload a document…"></textarea>
+            <div class="file-preview" id="filePreview">
+              <span class="icon"><i class="fas fa-file"></i></span>
               <span id="fileName">file.pdf</span>
-              <button class="remove-file" id="removeFileBtn"><i class="fas fa-times"></i></button>
+              <button class="remove" id="removeFileBtn"><i class="fas fa-times"></i></button>
             </div>
             <div class="input-actions">
               <button id="attachBtn" title="Attach image or PDF"><i class="fas fa-paperclip"></i></button>
               <input type="file" id="file-input" accept="image/*,.pdf" />
             </div>
           </div>
-          <div class="escalate-btn-wrap">
-            <button class="escalate-btn" id="escalateBtn"><i class="fas fa-arrow-up"></i> Escalate</button>
-            <button class="send-btn" id="sendBtn"><i class="fas fa-arrow-up"></i></button>
-          </div>
+          <button class="escalate-btn" id="escalateBtn"><i class="fas fa-arrow-up"></i> Escalate</button>
+          <button class="send-btn" id="sendBtn"><i class="fas fa-arrow-up"></i></button>
         </div>
       </div>
 
-      <!-- ===== TICKETS VIEW ===== -->
+      <!-- TICKETS VIEW -->
       <div class="view" id="ticketsView">
         <div class="tickets-view">
           <div class="page-header">
             <div>
               <h2><i class="fas fa-ticket-alt"></i> Tickets</h2>
-              <div class="sub">Issues escalated to Nathan for review</div>
+              <div class="sub">Issues escalated to Nathan</div>
             </div>
-            <button class="escalate-btn" id="newTicketBtn" style="border-color:var(--accent);color:var(--accent);background:rgba(99,102,241,0.06);">
+            <button class="escalate-btn" id="newTicketBtn" style="border-color:var(--gold);color:var(--gold);background:rgba(212,175,55,0.06);">
               <i class="fas fa-plus"></i> New Ticket
             </button>
           </div>
@@ -1342,12 +1503,12 @@
           </div>
 
           <div class="ticket-list" id="ticketList">
-            <div class="ticket-empty">No tickets yet. Escalate a question from chat, or create one.</div>
+            <div class="ticket-empty">No tickets yet. Escalate a question from chat.</div>
           </div>
         </div>
       </div>
 
-      <!-- ===== APPOINTMENTS VIEW ===== -->
+      <!-- APPOINTMENTS VIEW -->
       <div class="view" id="appointmentsView">
         <div class="appointments-view">
           <div class="page-header">
@@ -1355,28 +1516,26 @@
               <h2><i class="fas fa-calendar-check"></i> Appointments</h2>
               <div class="sub">Book time with Nathan</div>
             </div>
-            <button class="escalate-btn" id="bookApptBtn" style="border-color:var(--gold);color:var(--gold);background:rgba(251,191,36,0.06);">
+            <button class="escalate-btn" id="bookApptBtn" style="border-color:var(--gold);color:var(--gold);background:rgba(212,175,55,0.06);">
               <i class="fas fa-plus"></i> Book Slot
             </button>
           </div>
 
-          <div class="appointment-grid" id="appointmentGrid">
-            <div class="appointment-empty">No appointments booked yet.</div>
+          <div class="appt-grid" id="appointmentGrid">
+            <div class="appt-empty">No appointments booked yet.</div>
           </div>
         </div>
       </div>
 
-    </div><!-- /main-content -->
-  </div><!-- /app -->
-
-  <!-- ==================== MODAL ==================== -->
-  <div class="modal-overlay" id="modalOverlay">
-    <div class="modal" id="modalContent">
-      <!-- Dynamic content -->
     </div>
   </div>
 
-  <!-- TOAST CONTAINER -->
+  <!-- MODAL -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" id="modalContent"></div>
+  </div>
+
+  <!-- TOAST -->
   <div id="toast-container"></div>
 
   <script>
@@ -1415,11 +1574,11 @@
     let isProcessing = false;
     let websocket = null;
 
-    // Tickets: [{ id, title, description, status, created, escalatedFrom }]
+    // Tickets: { id, title, description, status, priority, created, escalatedFrom }
     let tickets = JSON.parse(localStorage.getItem('deputyNathan_tickets') || '[]');
     let nextTicketId = parseInt(localStorage.getItem('deputyNathan_nextTicketId') || '1');
 
-    // Appointments: [{ id, date, time, topic, status, booker }]
+    // Appointments: { id, date, time, topic, status, booker }
     let appointments = JSON.parse(localStorage.getItem('deputyNathan_appointments') || '[]');
     let nextApptId = parseInt(localStorage.getItem('deputyNathan_nextApptId') || '1');
 
@@ -1429,13 +1588,14 @@
     const sendBtn = document.getElementById('sendBtn');
     const attachBtn = document.getElementById('attachBtn');
     const fileInput = document.getElementById('file-input');
-    const filePreviewBadge = document.getElementById('filePreviewBadge');
+    const filePreview = document.getElementById('filePreview');
     const fileName = document.getElementById('fileName');
     const removeFileBtn = document.getElementById('removeFileBtn');
     const typingIndicator = document.getElementById('typingIndicator');
     const statusBanner = document.getElementById('statusBanner');
     const bannerText = document.getElementById('bannerText');
     const chatStatusLabel = document.getElementById('chatStatusLabel');
+    const chatStatusDot = document.getElementById('chatStatusDot');
     const sideStatusDot = document.getElementById('sideStatusDot');
     const sideStatusText = document.getElementById('sideStatusText');
     const sideStatusSub = document.getElementById('sideStatusSub');
@@ -1464,7 +1624,6 @@
     const kbStatus = document.getElementById('kbStatus');
     const auditLogContainer = document.getElementById('auditLogContainer');
     const ticketList = document.getElementById('ticketList');
-    const ticketStats = document.getElementById('ticketStats');
     const appointmentGrid = document.getElementById('appointmentGrid');
     const adminStatusDisplay = document.getElementById('adminStatusDisplay');
 
@@ -1479,12 +1638,12 @@
         `<i class="fas ${type === 'error' ? 'fa-exclamation-circle' : type === 'success' ? 'fa-check-circle' : 'fa-info-circle'}"></i> ${message}`;
       container.appendChild(toast);
       setTimeout(() => { toast.style.opacity = '0';
-        toast.style.transform = 'translateX(40px)';
+        toast.style.transform = 'translateX(30px)';
         setTimeout(() => toast.remove(), 300); }, 3800);
     }
 
     // ================================================================
-    //  4. STATUS UI
+    //  4. STATUS
     // ================================================================
     function updateStatusUI() {
       const isBusy = status === 'busy';
@@ -1495,17 +1654,18 @@
 
       if (isBusy) { dotClass = 'busy';
         label = 'Busy';
-        sub = 'In a meeting / unavailable'; } else if (isAway) { dotClass = 'away';
+        sub = 'In a meeting'; } else if (isAway) { dotClass = 'away';
         label = 'Away';
         sub = 'Outside hours'; } else { dotClass = '';
         label = 'Online';
         sub = 'Ready to assist'; }
 
-      sideStatusDot.className = `status-dot-big ${dotClass}`;
+      sideStatusDot.className = `status-dot ${dotClass}`;
       sideStatusText.textContent = label;
       sideStatusSub.textContent = sub;
+
+      chatStatusDot.className = `dot ${dotClass}`;
       chatStatusLabel.textContent = label;
-      chatStatusLabel.style.color = isBusy ? 'var(--danger)' : 'var(--success)';
 
       if (isBusy || isAway) {
         statusBanner.classList.remove('hidden');
@@ -1519,6 +1679,12 @@
         adminStatusDisplay.textContent = label;
         adminStatusDisplay.style.color = isBusy ? 'var(--danger)' : isAway ? 'var(--warning)' : 'var(--success)';
       }
+
+      // Update admin status buttons
+      document.querySelectorAll('.admin-status-btns button').forEach(btn => {
+        btn.classList.toggle('active-status', btn.dataset.status === status);
+      });
+
       localStorage.setItem('deputyNathan_status', status);
     }
 
@@ -1528,13 +1694,14 @@
     }
 
     // ================================================================
-    //  5. TICKETS
+    //  5. TICKETS (with priority)
     // ================================================================
-    function createTicket(title, description, escalatedFrom = null) {
+    function createTicket(title, description, priority = 'medium', escalatedFrom = null) {
       const ticket = {
         id: nextTicketId++,
         title: title || 'Untitled ticket',
         description: description || 'No details provided.',
+        priority: priority,
         status: 'open',
         created: new Date().toISOString(),
         escalatedFrom: escalatedFrom,
@@ -1555,13 +1722,13 @@
         localStorage.setItem('deputyNathan_tickets', JSON.stringify(tickets));
         renderTickets();
         updateBadges();
-        showToast(`Ticket #${id} updated to ${newStatus}`, 'info');
+        showToast(`Ticket #${id} → ${newStatus}`, 'info');
       }
     }
 
     function renderTickets() {
       if (tickets.length === 0) {
-        ticketList.innerHTML = `<div class="ticket-empty">No tickets yet. Escalate a question from chat, or create one.</div>`;
+        ticketList.innerHTML = `<div class="ticket-empty">No tickets yet. Escalate a question from chat.</div>`;
         document.getElementById('openCount').textContent = '0';
         document.getElementById('progressCount').textContent = '0';
         document.getElementById('resolvedCount').textContent = '0';
@@ -1577,20 +1744,23 @@
 
       let html = '';
       tickets.slice().reverse().forEach(t => {
-        const statusClass = t.status;
-        const statusLabel = t.status.charAt(0).toUpperCase() + t.status.slice(1);
         const date = new Date(t.created);
-        const dateStr = date.toLocaleDateString() + ' ' + date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        const dateStr = date.toLocaleDateString() + ' ' + date.toLocaleTimeString([], { hour: '2-digit',
+          minute: '2-digit' });
         html += `
                 <div class="ticket-item" data-id="${t.id}">
-                    <div class="ticket-info">
+                    <div class="info">
                         <div class="title">#${t.id} — ${escapeHtml(t.title)}</div>
                         <div class="desc">${escapeHtml(t.description)}</div>
-                        <div class="meta">${dateStr} ${t.escalatedFrom ? '· Escalated from chat' : ''}</div>
+                        <div class="meta">
+                            <span>${dateStr}</span>
+                            <span class="priority ${t.priority || 'medium'}">${t.priority || 'medium'}</span>
+                            ${t.escalatedFrom ? '· Escalated from chat' : ''}
+                        </div>
                     </div>
-                    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-                        <span class="ticket-status ${statusClass}">${statusLabel}</span>
-                        <select onchange="updateTicketStatus(${t.id}, this.value)" style="background:var(--bg-primary);color:var(--text-primary);border:1px solid var(--border);border-radius:40px;padding:4px 10px;font-size:11px;font-family:'Inter',sans-serif;">
+                    <div class="right">
+                        <span class="status-pill ${t.status}">${t.status}</span>
+                        <select onchange="updateTicketStatus(${t.id}, this.value)">
                             <option value="open" ${t.status === 'open' ? 'selected' : ''}>Open</option>
                             <option value="in-progress" ${t.status === 'in-progress' ? 'selected' : ''}>In Progress</option>
                             <option value="resolved" ${t.status === 'resolved' ? 'selected' : ''}>Resolved</option>
@@ -1602,10 +1772,20 @@
       ticketList.innerHTML = html;
     }
 
+    // Expose for inline onclick
+    window.updateTicketStatus = updateTicketStatus;
+
     // ================================================================
-    //  6. APPOINTMENTS
+    //  6. APPOINTMENTS (with conflict check)
     // ================================================================
     function createAppointment(date, time, topic, booker = 'Employee') {
+      // Check for conflicts
+      const conflict = appointments.find(a => a.date === date && a.time === time && a.status !== 'cancelled');
+      if (conflict) {
+        showToast(`⚠️ Slot ${time} on ${date} is already booked.`, 'error');
+        return null;
+      }
+
       const appt = {
         id: nextApptId++,
         date: date,
@@ -1626,23 +1806,40 @@
 
     function renderAppointments() {
       if (appointments.length === 0) {
-        appointmentGrid.innerHTML = `<div class="appointment-empty">No appointments booked yet.</div>`;
+        appointmentGrid.innerHTML = `
+                    <div class="appt-empty">No appointments booked yet.</div>
+                    <div class="book-slot-btn" id="quickBookBtn">
+                        <i class="fas fa-plus-circle"></i>
+                        <span>Book your first slot</span>
+                    </div>
+                `;
+        const qb = document.getElementById('quickBookBtn');
+        if (qb) qb.addEventListener('click', showBookApptModal);
         return;
       }
 
       let html = '';
       appointments.slice().reverse().forEach(a => {
-        const statusClass = a.status;
         html += `
-                <div class="appointment-card">
+                <div class="appt-card">
                     <div class="slot">${a.time}</div>
                     <div class="date">${a.date} · ${a.booker}</div>
                     <div class="topic">${escapeHtml(a.topic)}</div>
-                    <span class="status-pill ${statusClass}">${a.status}</span>
+                    <div class="booker">Booked ${new Date(a.created).toLocaleDateString()}</div>
+                    <span class="status-pill ${a.status}">${a.status}</span>
                 </div>
             `;
       });
+      // Add book button
+      html += `
+                <div class="book-slot-btn" id="quickBookBtn2">
+                    <i class="fas fa-plus-circle"></i>
+                    <span>Book another slot</span>
+                </div>
+            `;
       appointmentGrid.innerHTML = html;
+      const qb2 = document.getElementById('quickBookBtn2');
+      if (qb2) qb2.addEventListener('click', showBookApptModal);
     }
 
     // ================================================================
@@ -1650,12 +1847,14 @@
     // ================================================================
     function updateBadges() {
       const openTickets = tickets.filter(t => t.status === 'open' || t.status === 'in-progress').length;
-      document.getElementById('ticketBadge').textContent = openTickets;
-      document.getElementById('ticketBadge').style.display = openTickets > 0 ? 'inline-block' : 'none';
+      const badge = document.getElementById('ticketBadge');
+      badge.textContent = openTickets;
+      badge.style.display = openTickets > 0 ? 'inline-block' : 'none';
 
       const upcoming = appointments.filter(a => a.status === 'booked').length;
-      document.getElementById('apptBadge').textContent = upcoming;
-      document.getElementById('apptBadge').style.display = upcoming > 0 ? 'inline-block' : 'none';
+      const badge2 = document.getElementById('apptBadge');
+      badge2.textContent = upcoming;
+      badge2.style.display = upcoming > 0 ? 'inline-block' : 'none';
     }
 
     // ================================================================
@@ -1668,15 +1867,17 @@
 
     function renderAuditLog() {
       if (auditLog.length === 0) {
-        auditLogContainer.innerHTML = `<div style="opacity:0.5;font-style:italic;">No interactions yet</div>`;
+        auditLogContainer.innerHTML = `<div style="opacity:0.4;font-style:italic;font-size:11px;">No interactions yet</div>`;
         return;
       }
       let html = '';
       auditLog.slice(0, 15).forEach(entry => {
-        html += `<div style="padding:4px 0;border-bottom:1px solid var(--border);font-size:11px;">
-                    <span style="color:var(--text-secondary);">${entry.time || 'just now'}</span>
-                    <span style="color:var(--text-primary);"> — ${escapeHtml(entry.q).slice(0,40)}${entry.q.length > 40 ? '…' : ''}</span>
-                 </div>`;
+        html += `
+                <div class="audit-entry">
+                    <span class="q">${escapeHtml(entry.q).slice(0, 30)}${entry.q.length > 30 ? '…' : ''}</span>
+                    <span class="time">${entry.time || 'just now'}</span>
+                </div>
+            `;
       });
       auditLogContainer.innerHTML = html;
     }
@@ -1694,20 +1895,19 @@
     }
 
     // ================================================================
-    //  9. SERENA WEBSOCKET ENGINE
+    //  9. SERENA ENGINE
     // ================================================================
     function sendToSerena(message, onChunk, onComplete, onError) {
       const ws = new WebSocket(SERENA_WS_URL);
       let fullResponse = '';
 
-      const systemPrompt = `You are Deputy Nathan, an AI office assistant and legal researcher for a Kenyan law firm.
-        You help with:
-        - Kenyan law: insurance, conveyancing, execution, company law, contracts, employment.
-        - Office procedures, policies, and general queries.
-        - You can review uploaded documents (OCR/PDF text is provided).
-        - If a question is complex, urgent, or outside your knowledge, suggest creating a ticket for Nathan.
-        - Be professional, precise, and helpful. Use bullet points when useful.
-        - Keep responses concise (under 200 words unless more is needed).
+      const systemPrompt = `You are Deputy Nathan, a professional AI assistant for a Kenyan law firm.
+        Expertise: Kenyan law (insurance, conveyancing, execution, company law, contracts, employment).
+        Also handle office procedures, policies, and general queries.
+        Review uploaded documents (OCR/PDF text provided).
+        If a question is complex or urgent, suggest creating a ticket for Nathan.
+        Be professional, precise, and helpful. Use bullet points where useful.
+        Keep responses concise.
 
         Knowledge Base: ${kbContent || 'No custom policies loaded.'}
         `;
@@ -1777,13 +1977,13 @@
     }
 
     // ================================================================
-    //  11. CHAT LOGIC
+    //  11. CHAT
     // ================================================================
     function appendMessage(role, content, time = null) {
       const div = document.createElement('div');
       div.className = `message ${role}`;
       const ts = time || new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-      div.innerHTML = `${content}<span class="msg-time">${ts}</span>`;
+      div.innerHTML = `${content}<span class="time">${ts}</span>`;
       chatMessages.appendChild(div);
       chatMessages.scrollTop = chatMessages.scrollHeight;
       return div;
@@ -1796,8 +1996,8 @@
       div.innerHTML = `
                 <i class="fas fa-ticket-alt" style="color:var(--warning);margin-right:6px;"></i>
                 <strong>Ticket #${ticketId} created</strong> – Nathan will review it.
-                <div class="ticket-created"><i class="fas fa-ticket-alt"></i> Escalated to Nathan</div>
-                <span class="msg-time">${ts}</span>
+                <div class="ticket-badge"><i class="fas fa-ticket-alt"></i> Escalated to Nathan</div>
+                <span class="time">${ts}</span>
             `;
       chatMessages.appendChild(div);
       chatMessages.scrollTop = chatMessages.scrollHeight;
@@ -1822,17 +2022,18 @@
         fileContent = await extractFileContent(currentFile);
         userPayload += `\n\n[File: ${fname}]\nContent: ${fileContent}`;
         currentFile = null;
-        filePreviewBadge.style.display = 'none';
+        filePreview.style.display = 'none';
         fileName.textContent = '';
       }
 
       appendMessage('user', userDisplayText);
 
-      // If escalate flag is true, create a ticket immediately
+      // Escalate directly
       if (escalate && text) {
         const ticket = createTicket(
           text.slice(0, 60) + (text.length > 60 ? '…' : ''),
-          text + (fileContent ? `\n\nAttached document: ${fileContent.slice(0, 300)}` : ''),
+          text + (fileContent ? `\n\nAttached: ${fileContent.slice(0, 300)}` : ''),
+          'medium',
           'chat'
         );
         showTicketCreatedInChat(ticket.id);
@@ -1848,7 +2049,7 @@
       const botMsgDiv = document.createElement('div');
       botMsgDiv.className = 'message bot';
       const ts = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-      botMsgDiv.innerHTML = `<span id="streamingReply"></span><span class="msg-time">${ts}</span>`;
+      botMsgDiv.innerHTML = `<span id="streamingReply"></span><span class="time">${ts}</span>`;
       chatMessages.appendChild(botMsgDiv);
       chatMessages.scrollTop = chatMessages.scrollHeight;
 
@@ -1868,7 +2069,7 @@
           if (span) span.textContent = full;
           addAuditEntry(text || '[Document]', full);
 
-          // If the AI suggests escalation, offer to create ticket
+          // Suggest ticket if AI mentions it
           if (full.toLowerCase().includes('ticket') || full.toLowerCase().includes('escalate') ||
             full.toLowerCase().includes('nathan')) {
             const suggestDiv = document.createElement('div');
@@ -1876,12 +2077,12 @@
             const ts2 = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
             suggestDiv.innerHTML = `
                         <i class="fas fa-lightbulb" style="color:var(--warning);margin-right:6px;"></i>
-                        Need Nathan's personal attention? 
+                        Need Nathan's personal attention?
                         <button onclick="escalateFromSuggestion('${escapeHtml(text || 'Document query')}', '${escapeHtml(fullReply)}')" 
-                                style="background:rgba(251,191,36,0.12);border:1px solid rgba(251,191,36,0.2);color:var(--warning);padding:4px 14px;border-radius:40px;cursor:pointer;font-weight:600;font-size:12px;font-family:'Inter',sans-serif;margin-left:8px;">
+                                style="background:rgba(212,175,55,0.1);border:1px solid rgba(212,175,55,0.15);color:var(--gold);padding:3px 14px;border-radius:40px;cursor:pointer;font-weight:600;font-size:11px;font-family:'Inter',sans-serif;margin-left:8px;">
                             <i class="fas fa-arrow-up"></i> Create Ticket
                         </button>
-                        <span class="msg-time">${ts2}</span>
+                        <span class="time">${ts2}</span>
                     `;
             chatMessages.appendChild(suggestDiv);
             chatMessages.scrollTop = chatMessages.scrollHeight;
@@ -1913,10 +2114,11 @@
       const ticket = createTicket(
         title.slice(0, 60) + (title.length > 60 ? '…' : ''),
         context || 'Escalated from chat suggestion.',
+        'medium',
         'chat'
       );
       showTicketCreatedInChat(ticket.id);
-      showToast(`Ticket #${ticket.id} created from suggestion.`, 'success');
+      showToast(`Ticket #${ticket.id} created.`, 'success');
     };
 
     // ================================================================
@@ -1930,23 +2132,32 @@
     function closeModal() {
       modalOverlay.classList.remove('open');
     }
+    window.closeModal = closeModal;
 
     modalOverlay.addEventListener('click', (e) => {
       if (e.target === modalOverlay) closeModal();
     });
 
-    // New Ticket Modal
     function showNewTicketModal() {
       openModal(`
-                <h3><i class="fas fa-ticket-alt" style="color:var(--warning);margin-right:10px;"></i> Create Ticket</h3>
-                <div class="modal-sub">Escalate an issue for Nathan's personal attention.</div>
+                <h3><i class="fas fa-ticket-alt" style="color:var(--gold);margin-right:10px;"></i> Create Ticket</h3>
+                <div class="modal-sub">Escalate an issue for Nathan's attention.</div>
                 <div class="form-group">
                     <label>Title</label>
-                    <input type="text" id="ticketTitleInput" placeholder="Brief summary..." />
+                    <input type="text" id="ticketTitleInput" placeholder="Brief summary…" />
+                </div>
+                <div class="form-group">
+                    <label>Priority</label>
+                    <select id="ticketPriorityInput">
+                        <option value="low">Low</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="high">High</option>
+                        <option value="urgent">Urgent</option>
+                    </select>
                 </div>
                 <div class="form-group">
                     <label>Description</label>
-                    <textarea id="ticketDescInput" placeholder="Provide details..."></textarea>
+                    <textarea id="ticketDescInput" placeholder="Provide details…"></textarea>
                 </div>
                 <div class="modal-actions">
                     <button class="btn-secondary" onclick="closeModal()">Cancel</button>
@@ -1955,13 +2166,13 @@
             `);
       document.getElementById('modalCreateTicketBtn').addEventListener('click', () => {
         const title = document.getElementById('ticketTitleInput').value.trim() || 'Untitled';
+        const priority = document.getElementById('ticketPriorityInput').value;
         const desc = document.getElementById('ticketDescInput').value.trim() || 'No details.';
-        createTicket(title, desc, 'manual');
+        createTicket(title, desc, priority, 'manual');
         closeModal();
       });
     }
 
-    // Book Appointment Modal
     function showBookApptModal() {
       const today = new Date().toISOString().split('T')[0];
       openModal(`
@@ -1981,6 +2192,7 @@
                         <option value="11:00">11:00</option>
                         <option value="11:30">11:30</option>
                         <option value="12:00">12:00</option>
+                        <option value="12:30">12:30</option>
                         <option value="14:00">14:00</option>
                         <option value="14:30">14:30</option>
                         <option value="15:00">15:00</option>
@@ -1991,7 +2203,7 @@
                     </select>
                 </div>
                 <div class="form-group">
-                    <label>Topic / Reason</label>
+                    <label>Topic</label>
                     <input type="text" id="apptTopicInput" placeholder="What would you like to discuss?" />
                 </div>
                 <div class="modal-actions">
@@ -2059,7 +2271,6 @@
       }
     });
 
-    // KB save/clear
     saveKbBtn.addEventListener('click', () => {
       kbContent = kbTextarea.value;
       localStorage.setItem('deputyNathan_kb', kbContent);
@@ -2075,12 +2286,11 @@
     });
     kbTextarea.addEventListener('input', updateKbStatus);
 
-    // Status buttons in admin
-    document.querySelectorAll('.admin-btn[data-status]').forEach(btn => {
+    // Status buttons
+    document.querySelectorAll('.admin-status-btns button').forEach(btn => {
       btn.addEventListener('click', () => {
-        const s = btn.dataset.status;
-        setStatus(s);
-        showToast(`Status set to ${s}`, 'info');
+        setStatus(btn.dataset.status);
+        showToast(`Status set to ${btn.dataset.status}`, 'info');
       });
     });
 
@@ -2096,7 +2306,6 @@
       sidebarOverlay.classList.remove('open');
     });
 
-    // Send
     sendBtn.addEventListener('click', () => sendMessage(false));
     chatInput.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' && !e.shiftKey) {
@@ -2106,10 +2315,9 @@
     });
     chatInput.addEventListener('input', () => {
       chatInput.style.height = 'auto';
-      chatInput.style.height = Math.min(chatInput.scrollHeight, 100) + 'px';
+      chatInput.style.height = Math.min(chatInput.scrollHeight, 80) + 'px';
     });
 
-    // Escalate
     escalateBtn.addEventListener('click', () => {
       const text = chatInput.value.trim();
       if (!text && !currentFile) {
@@ -2119,13 +2327,9 @@
       sendMessage(true);
     });
 
-    // New Ticket
     newTicketBtn.addEventListener('click', showNewTicketModal);
-
-    // Book Appointment
     bookApptBtn.addEventListener('click', showBookApptModal);
 
-    // File attachment
     attachBtn.addEventListener('click', () => fileInput.click());
     fileInput.addEventListener('change', (e) => {
       const file = e.target.files[0];
@@ -2138,14 +2342,14 @@
       }
       currentFile = file;
       const icon = file.type.startsWith('image/') ? 'fa-image' : 'fa-file-pdf';
-      filePreviewBadge.querySelector('.file-icon').innerHTML = `<i class="fas ${icon}"></i>`;
-      fileName.textContent = file.name.length > 18 ? file.name.slice(0, 14) + '…' : file.name;
-      filePreviewBadge.style.display = 'flex';
+      filePreview.querySelector('.icon').innerHTML = `<i class="fas ${icon}"></i>`;
+      fileName.textContent = file.name.length > 20 ? file.name.slice(0, 16) + '…' : file.name;
+      filePreview.style.display = 'flex';
       fileInput.value = '';
     });
     removeFileBtn.addEventListener('click', () => {
       currentFile = null;
-      filePreviewBadge.style.display = 'none';
+      filePreview.style.display = 'none';
       fileName.textContent = '';
     });
 
@@ -2185,13 +2389,13 @@
       const manifest = {
         name: 'Deputy Nathan',
         short_name: 'Deputy',
-        description: 'Ticket & Appointment Hub',
+        description: 'Professional AI Assistant',
         start_url: '/',
         display: 'standalone',
-        background_color: '#0a0e1a',
-        theme_color: '#0a0e1a',
+        background_color: '#080c18',
+        theme_color: '#080c18',
         icons: [{
-          src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%236366f1'/%3E%3Ctext x='50' y='68' font-size='44' font-family='Arial' fill='white' text-anchor='middle' font-weight='bold'%3EDN%3C/text%3E%3C/svg%3E",
+          src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23d4af37'/%3E%3Ctext x='50' y='68' font-size='44' font-family='Arial' fill='%230a0e1a' text-anchor='middle' font-weight='bold'%3EDN%3C/text%3E%3C/svg%3E",
           sizes: '512x512',
           type: 'image/svg+xml',
           purpose: 'any'
@@ -2222,17 +2426,11 @@
       updateBadges();
 
       setTimeout(() => {
-        showToast('Deputy Nathan is live. Ask me anything!', 'success');
+        showToast('Deputy Nathan is ready. How can I help?', 'success');
       }, 600);
 
       if (window.matchMedia('(display-mode: standalone)').matches) {
         navInstall.style.display = 'none';
-      } else {
-        setTimeout(() => {
-          if (auditLog.length < 2) {
-            showToast('📲 Install this app for the best experience.', 'info');
-          }
-        }, 2000);
       }
     }
 
